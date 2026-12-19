@@ -5,7 +5,7 @@ build: ~
 config:
   primeVueLicense: ~
 
-  amcharts5LicenseKey: ~
+  amcharts5License: ~
 
   theme:
     darkMode: auto

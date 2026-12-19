@@ -13,7 +13,7 @@
   properties:
     primeVueLicense: { type: ["null", string] }
 
-    amcharts5LicenseKey: { type: ["null", string] }
+    amcharts5License: { type: ["null", string] }
 
     theme:
       type: object
