@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-npm install @corejslib/vue-primevue
+npm install @corejslib/primevue
 ```
 
 ## Usage
