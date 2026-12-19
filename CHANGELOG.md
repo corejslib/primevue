@@ -1,0 +1,35 @@
+# Changelog
+
+### v0.0.1-alpha.0 (2026-12-19)
+
+**Bug fixes**:
+
+- \[PATCH] fix: correct app constants import paths (● [b2e9922](https://github.com/corejslib/vue-primevue/commit/b2e9922); 👬 zdm)
+
+- \[PATCH] fix: correct Russian and Ukrainian locale translations (● [b2d3f79](https://github.com/corejslib/vue-primevue/commit/b2d3f79); 👬 zdm)
+
+- \[PATCH] fix: fix translations (● [996115f](https://github.com/corejslib/vue-primevue/commit/996115f); 👬 zdm)
+
+- \[PATCH] fix: improve Ukrainian session termination translation (● [74cb0fc](https://github.com/corejslib/vue-primevue/commit/74cb0fc); 👬 zdm)
+
+- \[PATCH] fix: update locales po (● [42c9c94](https://github.com/corejslib/vue-primevue/commit/42c9c94); 👬 zdm)
+
+- \[PATCH] fix: use module worker URL in PDF viewer (● [41e9b5d](https://github.com/corejslib/vue-primevue/commit/41e9b5d); 👬 zdm)
+
+**Other changes**:
+
+- build(deps): remove vue-router dependency and enable releases (● [0e00606](https://github.com/corejslib/vue-primevue/commit/0e00606); 👬 zdm)
+
+- chore: init (● [c7ae980](https://github.com/corejslib/vue-primevue/commit/c7ae980), [c15c34c](https://github.com/corejslib/vue-primevue/commit/c15c34c), [29f5030](https://github.com/corejslib/vue-primevue/commit/29f5030), [20197af](https://github.com/corejslib/vue-primevue/commit/20197af); 👬 zdm)
+
+- chore: lint (● [76e8ddd](https://github.com/corejslib/vue-primevue/commit/76e8ddd), [8c32058](https://github.com/corejslib/vue-primevue/commit/8c32058), [c03137c](https://github.com/corejslib/vue-primevue/commit/c03137c); 👬 zdm)
+
+- chore: update .pot template (● [7dde0f7](https://github.com/corejslib/vue-primevue/commit/7dde0f7); 👬 zdm)
+
+- chore: update translations (● [aaaffe3](https://github.com/corejslib/vue-primevue/commit/aaaffe3), [26584f0](https://github.com/corejslib/vue-primevue/commit/26584f0), [793a683](https://github.com/corejslib/vue-primevue/commit/793a683); 👬 zdm)
+
+- chore(metadata): update package metadata (● [7bdd95f](https://github.com/corejslib/vue-primevue/commit/7bdd95f); 👬 zdm)
+
+- docs: update (● [355a187](https://github.com/corejslib/vue-primevue/commit/355a187), [5dad790](https://github.com/corejslib/vue-primevue/commit/5dad790); 👬 zdm)
+
+- style: update Russian and Ukrainian translations (● [e1dbead](https://github.com/corejslib/vue-primevue/commit/e1dbead); 👬 zdm)
