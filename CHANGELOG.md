@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.0.1-alpha.1 (2026-12-19)
+
+**Other changes**:
+
+- chore: update webpack config (● [732a7db](https://github.com/corejslib/vue-primevue/commit/732a7db); 👬 zdm)
+
+Compare with the previous release: [v0.0.1-alpha.0...v0.0.1-alpha.1](https://github.com/corejslib/vue-primevue/compare/v0.0.1-alpha.0...v0.0.1-alpha.1)
+
 ### v0.0.1-alpha.0 (2026-12-19)
 
 **Bug fixes**:
