@@ -21,7 +21,6 @@ export default class PrimeVueViewport extends VueViewport {
     }
 
     // protected
-    // XXX use router
     _createVauApp () {
         const vue = super._createVauApp();
 
@@ -33,9 +32,6 @@ export default class PrimeVueViewport extends VueViewport {
                 },
             },
         } );
-
-        // XXX
-        // vue use( router )
 
         // apply theme
         this.#applyTheme();
