@@ -1,7 +1,7 @@
 import VueApp from "@corejslib/vue/app";
 import AuthorizationDialog from "#src/components/authorization.dialog";
 
-export default class VueExtApp extends VueApp {
+export default class PrimeVueApp extends VueApp {
 
     // public
     async reload () {

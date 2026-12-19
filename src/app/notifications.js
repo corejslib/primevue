@@ -1,3 +1,3 @@
 import VueNotifications from "@corejslib/vue/app/notifications";
 
-export default VueNotifications;
+export default class PrimeVueNotifications extends VueNotifications {}

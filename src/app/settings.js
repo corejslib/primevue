@@ -1,3 +1,3 @@
 import VueSettings from "@corejslib/vue/app/settings";
 
-export default class VueExtSettings extends VueSettings {}
+export default class PrimeVueSettings extends VueSettings {}

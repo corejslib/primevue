@@ -14,7 +14,7 @@
 
 <script>
 import "./assets/scrollbars.css";
-import Viewport from "@corejslib/vue/viewport";
+import VueViewport from "@corejslib/vue/viewport";
 import ProgressSpinner from "primevue/progressspinner";
 import { markRaw } from "vue";
 import UtilsHost from "#src/utils-host";
@@ -28,7 +28,7 @@ var AuthorizationDialog = null,
 
 export default {
     "components": { ProgressSpinner, UtilsHost },
-    "extends": Viewport,
+    "extends": VueViewport,
 
     data () {
         return {

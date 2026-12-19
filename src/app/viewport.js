@@ -2,7 +2,7 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import VueViewport from "@corejslib/vue/app/viewport";
 import PrimeVue from "primevue/config";
 
-export default class VueExtViewport extends VueViewport {
+export default class PrimeVueViewport extends VueViewport {
 
     // public
     async init () {
