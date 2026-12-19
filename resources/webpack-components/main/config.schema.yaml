@@ -19,8 +19,11 @@
       type: object
       properties:
         preset: { enum: [aura, lara, material, nora] }
+        primaryPalette: { type: ["null", string] }
+        surfacePalette: { type: ["null", string] }
+        customTokens: { type: ["null", object] }
       additionalProperties: false
-      required: [preset]
+      required: [preset, primaryPalette, surfacePalette, customTokens]
 
   required: []
 

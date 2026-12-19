@@ -10,3 +10,6 @@ config:
   darkMode: auto
   theme:
     preset: aura
+    primaryPalette: ~
+    surfacePalette: ~
+    customTokens: ~
