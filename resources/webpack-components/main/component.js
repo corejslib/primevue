@@ -19,23 +19,6 @@ export default class extends WebpackComponent {
     _buildWebpackConfig () {
         const config = super._buildWebpackConfig();
 
-        // config.module.rules[1].exclude.push( /[\\/]resources[\\/]ext-[\d.]+[\\/]/, /[\\/]resources[\\/]ewc-[\d.]+[\\/]/ );
-
-        // config.optimization.splitChunks.cacheGroups["ext-charts"] = {
-        //     "name": "ext-charts",
-        //     test ( module ) {
-        //         if ( !module.resource ) return;
-
-        //         const resource = module.resource.replaceAll( "\\", "/" );
-
-        //         if ( resource.includes( "@corejslib/ext/src/ext-charts-" ) ) return true;
-
-        //         if ( resource.includes( "@corejslib/ext/resources/ext-" + this.buildOptions.extVersion + "/charts.js" ) ) return true;
-        //     },
-        //     "priority": -9,
-        //     "chunks": "all",
-        // };
-
         config.optimization.splitChunks.cacheGroups[ "froala-editor" ] = {
             "name": "froala-editor",
             "test": /froala-editor[\/\\]/v,

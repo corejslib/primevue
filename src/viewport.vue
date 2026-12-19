@@ -1,65 +1,83 @@
 <template>
-    <ext-panel fullscreen="true" layout='{"deferRender":false,"type":"card"}' scrollable="true" @ready="_ready"/>
+    <div class="viewport">
+        <component :is="view" v-if="view" :key="currentView"/>
+
+        <component :is="dialog.component" v-if="dialog" v-bind="dialog.props" :visible="true" @hide="_closeDialog"/>
+
+        <div v-if="masked" class="viewport-mask">
+            <ProgressSpinner/>
+        </div>
+    </div>
 </template>
 
 <script>
 import "./assets/scrollbars.css";
 import Viewport from "@corejslib/vue/viewport";
+import ProgressSpinner from "primevue/progressspinner";
+import { markRaw } from "vue";
 import AuthorizationDialog from "#src/components/authorization.dialog";
 import ResetPasswordDialog from "#src/components/reset-password.dialog";
 
 export default {
+    "components": { ProgressSpinner },
     "extends": Viewport,
 
+    data () {
+        return {
+            "masked": false,
+            "view": null,
+            "currentView": null,
+            "dialog": null,
+        };
+    },
+
     created () {
-        this.privateView = null;
-        this.publicView = null;
+
+        // incremented on every mount request, used to drop outdated async mounts
+        this._mountId = 0;
+    },
+
+    async mounted () {
+        this.$app.mask();
+
+        await this.$app.initSession();
+
+        this.route();
     },
 
     "methods": {
-        async _ready ( e ) {
-            const cmp = e?.detail?.cmp;
-
-            if ( !cmp ) return;
-
-            this.ext = cmp;
-
-            this.$app.mask();
-
-            await this.$app.initSession();
-
-            this.route();
-        },
-
         mask () {
-            Ext.Viewport.mask();
+            this.masked = true;
         },
 
         unmask () {
-            Ext.Viewport.unmask();
+            this.masked = false;
         },
 
         // router
         async route () {
             this.$app.mask();
 
-            if ( this.$router.path === "/telegram-webapp" ) {
-                await this.routeTelegramWebApp();
+            try {
+                if ( this.$router.path === "/telegram-webapp" ) {
+                    await this.routeTelegramWebApp();
+                }
+                else if ( this.$router.path === "/reset-password" ) {
+                    await this.routeResetPasword();
+                }
+                else if ( this.$router.path === "/confirm-email" ) {
+                    await this.routeConfirmEmail();
+                }
+                else if ( this.$router.path === "/change-email" ) {
+                    await this.routeChangeEmail();
+                }
+                else {
+                    await this._route();
+                }
             }
-            else if ( this.$router.path === "/reset-password" ) {
-                await this.routeResetPasword();
+            finally {
+                this.$app.unmask();
             }
-            else if ( this.$router.path === "/confirm-email" ) {
-                await this.routeConfirmEmail();
-            }
-            else if ( this.$router.path === "/change-email" ) {
-                await this.routeChangeEmail();
-            }
-            else {
-                await this._route();
-            }
-
-            this.$app.unmask();
         },
 
         async _route () {
@@ -72,9 +90,9 @@ export default {
         },
 
         async routeResetPasword () {
-            const cmp = await this.$mount( ResetPasswordDialog );
+            this.$app.unmask();
 
-            cmp.ext.show();
+            await this._showDialog( ResetPasswordDialog );
         },
 
         async routeConfirmEmail () {
@@ -105,52 +123,90 @@ export default {
             var token = this.$router.searchParams.get( "token" );
 
             if ( token ) {
-                const cmp = await this.$mount( AuthorizationDialog, {
-                    "props": {
-                        "emailHint": false,
-                        "authorize": async options => {
-                            const res = await this.$api.call( "account/set-email-by-token", token, options );
-
-                            if ( res.ok ) {
-                                this.$router.reload( "/", { "replace": true } );
-
-                                this.$toast( l10n( "Email address changed" ) );
-                            }
-
-                            return res;
-                        },
-                    },
-                } );
-
                 this.$app.unmask();
 
-                await cmp.show();
+                await this._showDialog( AuthorizationDialog, {
+                    "emailHint": false,
+                    "authorize": async options => {
+                        const res = await this.$api.call( "account/set-email-by-token", token, options );
+
+                        if ( res.ok ) {
+                            this.$router.reload( "/", { "replace": true } );
+
+                            this.$toast( l10n( "Email address changed" ) );
+                        }
+
+                        return res;
+                    },
+                } );
             }
 
             this.$router.reload( "/", { "replace": true } );
         },
 
+        // dialogs
+        _showDialog ( component, props = {} ) {
+            return new Promise( resolve => {
+
+                // close previously opened dialog
+                this._closeDialog();
+
+                this.dialog = {
+                    "component": markRaw( component ),
+                    props,
+                    resolve,
+                };
+            } );
+        },
+
+        _closeDialog () {
+            const dialog = this.dialog;
+
+            if ( !dialog ) return;
+
+            this.dialog = null;
+
+            dialog.resolve();
+        },
+
+        // sections
+        // this.publicView / this.privateView are loaders, defined by the descendant: () => import( "..." )
         async routePublic () {
             if ( !this.publicView ) return;
 
-            if ( this.currentView !== "public" ) {
-                this.currentView = "public";
-
-                if ( this.view ) this.view.$unmount();
-
-                this.view = await this.$mount( this.publicView );
-            }
+            return this._mountView( "public", this.publicView );
         },
 
         async routePrivate () {
             if ( !this.privateView ) return;
 
-            if ( this.currentView !== "private" ) {
-                this.currentView = "private";
+            return this._mountView( "private", this.privateView );
+        },
 
-                if ( this.view ) this.view.$unmount();
+        async _mountView ( type, load ) {
+            if ( this.currentView === type ) return;
 
-                this.view = await this.$mount( this.privateView );
+            const id = ++this._mountId;
+
+            try {
+
+                // load only the section that is needed for the current session state
+                const loaded = await load(),
+                    component = loaded?.default ?? loaded;
+
+                // newer route request was started while the chunk was loading
+                if ( id !== this._mountId ) return;
+
+                this.view = markRaw( component );
+                this.currentView = type;
+            }
+            catch ( e ) {
+                if ( id === this._mountId ) {
+                    this.view = null;
+                    this.currentView = null;
+                }
+
+                throw e;
             }
         },
 
@@ -175,3 +231,21 @@ export default {
     },
 };
 </script>
+
+<style scoped>
+.viewport {
+    position: fixed;
+    inset: 0;
+    overflow: auto;
+}
+
+.viewport-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--p-surface-0, #fff) 60%, transparent);
+}
+</style>
