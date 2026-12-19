@@ -6,7 +6,7 @@ export default class extends WebpackComponent {
     get webpackResolveAlias () {
         return {
             ...super.webpackResolveAlias,
-            "#vue": "@corejslib/vue-ext",
+            "#vue": "@corejslib/vue-primevue",
         };
     }
 
