@@ -18,15 +18,11 @@
     theme:
       type: object
       properties:
-        theme: { enum: [aura, lara, material, nora] }
-        darkMode:
-          anyOf:
-            - const: auto
-            - type: boolean
+        preset: { enum: [aura, lara, material, nora] }
       additionalProperties: false
-      required: [theme, darkMode]
+      required: [preset]
 
-  required: [theme]
+  required: []
 
 - $id: colors
   enum: [amber, blue, blue-grey, brown, cyan, deep-orange, deep-purple, green, grey, indigo, light-blue, light-green, lime, orange, pink, purple, red, teal, yellow]
