@@ -8,6 +8,5 @@ config:
   amcharts5License: ~
 
   theme:
+    theme: aura
     darkMode: auto
-    baseColor: green
-    accentColor: red

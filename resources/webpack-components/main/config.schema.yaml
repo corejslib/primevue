@@ -18,15 +18,13 @@
     theme:
       type: object
       properties:
+        theme: { enum: [aura, aura-compat, lara, lara-compat, material, material-compat, nora, nora-compat] }
         darkMode:
           anyOf:
             - const: auto
             - type: boolean
-        baseColor: { $ref: colors }
-        accentColor: { $ref: colors }
-
       additionalProperties: false
-      required: [darkMode, baseColor, accentColor]
+      required: [theme, darkMode]
 
   required: [theme]
 
