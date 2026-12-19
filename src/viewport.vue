@@ -7,6 +7,8 @@
         <div v-if="masked" class="viewport-mask">
             <ProgressSpinner/>
         </div>
+
+        <UtilsHost/>
     </div>
 </template>
 
@@ -15,11 +17,17 @@ import "./assets/scrollbars.css";
 import Viewport from "@corejslib/vue/viewport";
 import ProgressSpinner from "primevue/progressspinner";
 import { markRaw } from "vue";
-import AuthorizationDialog from "#src/components/authorization.dialog";
-import ResetPasswordDialog from "#src/components/reset-password.dialog";
+import UtilsHost from "#src/utils-host";
+
+// import AuthorizationDialog from "#src/components/authorization.dialog";
+// import ResetPasswordDialog from "#src/components/reset-password.dialog";
+
+// XXX
+var AuthorizationDialog = null,
+    ResetPasswordDialog = null;
 
 export default {
-    "components": { ProgressSpinner },
+    "components": { ProgressSpinner, UtilsHost },
     "extends": Viewport,
 
     data () {
