@@ -1,5 +1,5 @@
 <template>
-    <Toast position="bottom-center"/>
+    <ToastComponent position="bottom-center"/>
 
     <DialogComponent v-for="dialog in dialogs" :key="dialog.id" :draggable="false" :header="dialog.title" modal :style="{ width: dialog.width + 'px', maxWidth: '90vw' }" :visible="true" @update:visible="_close(dialog, false)">
         <div class="utils-dialog-body">
@@ -24,11 +24,11 @@
 import ButtonComponent from "primevue/button";
 import DialogComponent from "primevue/dialog";
 import TextareaComponent from "primevue/textarea";
-import Toast from "primevue/toast";
+import ToastComponent from "primevue/toast";
 import { dialogs } from "./utils.js";
 
 export default {
-    "components": { ButtonComponent, DialogComponent, TextareaComponent, Toast },
+    "components": { ButtonComponent, DialogComponent, TextareaComponent, ToastComponent },
 
     data () {
         return { dialogs };
