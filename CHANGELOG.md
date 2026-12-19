@@ -1,5 +1,11 @@
 # Changelog
 
+### v0.1.0-alpha.1 (2026-12-19)
+
+No changes since the previous release.
+
+Compare with the previous release: [v0.1.0-alpha.0...v0.1.0-alpha.1](https://github.com/corejslib/primevue/compare/v0.1.0-alpha.0...v0.1.0-alpha.1)
+
 ### v0.1.0-alpha.0 (2026-12-19)
 
 **New features**:
