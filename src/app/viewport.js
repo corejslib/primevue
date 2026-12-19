@@ -21,6 +21,10 @@ export default class PrimeVueViewport extends VueViewport {
     }
 
     // protected
+    _createRouter () {
+        return super._createRouter();
+    }
+
     _createVauApp () {
         const vue = super._createVauApp();
 
