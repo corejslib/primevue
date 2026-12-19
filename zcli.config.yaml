@@ -1,5 +1,5 @@
 release:
-  enabled: false
+  enabled: true
 
 docs:
   location: /docs
