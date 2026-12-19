@@ -15,14 +15,6 @@ export default class PrimeVueViewport extends VueViewport {
 
     // public
     async init () {
-
-        // set theme listeners
-        this.app.theme.on( "darkModeChange", this.#applyTheme.bind( this ) );
-        this.app.theme.on( "themeChange", this.#applyTheme.bind( this ) );
-
-        // apply theme
-        await this.#applyTheme();
-
         await super.init();
 
         window[ Symbol.for( "app" ) ] = this.app;
@@ -44,6 +36,13 @@ export default class PrimeVueViewport extends VueViewport {
 
         // XXX
         // vue use( router )
+
+        // apply theme
+        this.#applyTheme();
+
+        // set theme listeners
+        this.app.theme.on( "darkModeChange", this.#applyTheme.bind( this ) );
+        this.app.theme.on( "themeChange", this.#applyTheme.bind( this ) );
 
         return vue;
     }
