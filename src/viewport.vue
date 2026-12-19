@@ -218,23 +218,25 @@ export default {
             }
         },
 
+        // XXX
         async routeTelegramWebApp () {
-            if ( !this.$app.telegram ) {
-                this.$utils.alert( l10n( "Telegram web application initialized incorrectly" ) );
 
-                return;
-            }
+            // if ( !this.$app.telegram ) {
+            //     this.$utils.alert( l10n( "Telegram web application initialized incorrectly" ) );
 
-            // load telegram components
-            await import( "@/telegram-components" );
+            //     return;
+            // }
 
-            const components = ( await import( "#src/components/telegram/components" ) ).default;
+            // // load telegram components
+            // await import( "@/telegram-components" );
 
-            const botComponent = components.get( this.$app.telegram.bot.type );
+            // const components = ( await import( "#src/components/telegram/components" ) ).default;
 
-            if ( !botComponent ) return this.$app.telegram.close();
+            // const botComponent = components.get( this.$app.telegram.bot.type );
 
-            await botComponent.runWebApp( this );
+            // if ( !botComponent ) return this.$app.telegram.close();
+
+            // await botComponent.runWebApp( this );
         },
     },
 };
