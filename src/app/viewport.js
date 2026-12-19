@@ -25,7 +25,13 @@ export default class PrimeVueViewport extends VueViewport {
         const vue = super._createVauApp();
 
         // vue use( router )
-        vue.use( PrimeVue );
+        vue.use( PrimeVue, {
+            "license": this.app.config.primeVueLicense,
+
+            // "theme": {
+            //     "preset": Aura,
+            // },
+        } );
 
         return vue;
     }

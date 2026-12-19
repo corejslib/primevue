@@ -11,6 +11,8 @@
 - $id: config
   type: object
   properties:
+    primeVueLicense: { type: ["null", string] }
+
     amcharts5LicenseKey: { type: ["null", string] }
 
     theme:

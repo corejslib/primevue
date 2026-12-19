@@ -3,6 +3,8 @@ env: ~
 build: ~
 
 config:
+  primeVueLicense: ~
+
   amcharts5LicenseKey: ~
 
   theme:
