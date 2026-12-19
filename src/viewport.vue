@@ -51,6 +51,9 @@ export default {
 
             await this.$app.initSession();
 
+            // wait for the initial vue-router navigation
+            await this.$router.isReady();
+
             this.route();
         },
 
@@ -67,16 +70,18 @@ export default {
             this.$app.mask();
 
             try {
-                if ( this.$router.path === "/telegram-webapp" ) {
+                const path = this.$route.path;
+
+                if ( path === "/telegram-webapp" ) {
                     await this.routeTelegramWebApp();
                 }
-                else if ( this.$router.path === "/reset-password" ) {
+                else if ( path === "/reset-password" ) {
                     await this.routeResetPasword();
                 }
-                else if ( this.$router.path === "/confirm-email" ) {
+                else if ( path === "/confirm-email" ) {
                     await this.routeConfirmEmail();
                 }
-                else if ( this.$router.path === "/change-email" ) {
+                else if ( path === "/change-email" ) {
                     await this.routeChangeEmail();
                 }
                 else {
@@ -97,6 +102,22 @@ export default {
             }
         },
 
+        // replaces current location with "/" and routes again
+        async _goHome () {
+            await this.$router.replace( "/" );
+
+            await this.route();
+        },
+
+        // returns first value of the query parameter
+        _getQueryParam ( name ) {
+            const value = this.$route.query[ name ];
+
+            return Array.isArray( value )
+                ? value[ 0 ]
+                : value;
+        },
+
         async routeResetPasword () {
             this.$app.unmask();
 
@@ -105,8 +126,8 @@ export default {
 
         async routeConfirmEmail () {
 
-            // parse toke
-            var token = this.$router.searchParams.get( "token" );
+            // parse token
+            const token = this._getQueryParam( "token" );
 
             if ( !token ) {
                 this.$toast( l10n( "Email confirmation token is invalid" ) );
@@ -122,13 +143,13 @@ export default {
                 }
             }
 
-            this.$router.reload( "/", { "replace": true } );
+            await this._goHome();
         },
 
         async routeChangeEmail () {
 
-            // parse toke
-            var token = this.$router.searchParams.get( "token" );
+            // parse token
+            const token = this._getQueryParam( "token" );
 
             if ( token ) {
                 this.$app.unmask();
@@ -139,7 +160,7 @@ export default {
                         const res = await this.$api.call( "account/set-email-by-token", token, options );
 
                         if ( res.ok ) {
-                            this.$router.reload( "/", { "replace": true } );
+                            this._goHome();
 
                             this.$toast( l10n( "Email address changed" ) );
                         }
@@ -149,7 +170,7 @@ export default {
                 } );
             }
 
-            this.$router.reload( "/", { "replace": true } );
+            await this._goHome();
         },
 
         // dialogs
