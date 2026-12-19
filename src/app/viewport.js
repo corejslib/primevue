@@ -1,10 +1,15 @@
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import VueViewport from "@corejslib/vue/app/viewport";
 import { updatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset } from "@primeuix/themes";
-import aura from "@primeuix/themes/aura";
 import PrimeVue from "primevue/config";
 
-const DARK_CLASS = "app-dark";
+const DARK_CLASS = "app-dark",
+    PRESETS = {
+        "aura": () => import( "@primeuix/themes/aura" ),
+        "lara": () => import( "@primeuix/themes/lara" ),
+        "material": () => import( "@primeuix/themes/material" ),
+        "nora": () => import( "@primeuix/themes/nora" ),
+    };
 
 export default class PrimeVueViewport extends VueViewport {
 
@@ -16,7 +21,7 @@ export default class PrimeVueViewport extends VueViewport {
         this.app.theme.on( "themeChange", this.#applyTheme.bind( this ) );
 
         // apply theme
-        this.#applyTheme();
+        await this.#applyTheme();
 
         await super.init();
 
@@ -31,7 +36,6 @@ export default class PrimeVueViewport extends VueViewport {
         vue.use( PrimeVue, {
             "license": this.app.config.primeVueLicense,
             "theme": {
-                "preset": aura,
                 "options": {
                     "darkModeSelector": `.${ DARK_CLASS }`,
                 },
@@ -45,13 +49,15 @@ export default class PrimeVueViewport extends VueViewport {
     }
 
     // private
-    #applyTheme () {
+    async #applyTheme () {
         document.documentElement.classList.toggle( DARK_CLASS, this.app.theme.darkMode );
 
         const theme = this.app.theme.theme;
 
         if ( theme.preset ) {
-            usePreset( theme.preset );
+            const { "default": preset } = await PRESETS[ theme.preset ]();
+
+            usePreset( preset );
         }
 
         if ( theme.primaryPalette ) {
