@@ -1,8 +1,7 @@
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import VueViewport from "@corejslib/vue/app/viewport";
+import aura from "@primeuix/themes/aura";
 import PrimeVue from "primevue/config";
-
-// import Aura from "@primeuix/themes/aura";
 
 const DARK_CLASS = "app-dark";
 
@@ -31,8 +30,7 @@ export default class PrimeVueViewport extends VueViewport {
         vue.use( PrimeVue, {
             "license": this.app.config.primeVueLicense,
             "theme": {
-
-                // "preset": Aura,
+                "preset": aura,
                 "options": {
                     "darkModeSelector": `.${ DARK_CLASS }`,
                 },
