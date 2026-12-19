@@ -2,6 +2,10 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import VueViewport from "@corejslib/vue/app/viewport";
 import PrimeVue from "primevue/config";
 
+// import Aura from "@primeuix/themes/aura";
+
+const DARK_CLASS = "app-dark";
+
 export default class PrimeVueViewport extends VueViewport {
 
     // public
@@ -24,25 +28,25 @@ export default class PrimeVueViewport extends VueViewport {
     _createVauApp () {
         const vue = super._createVauApp();
 
-        // vue use( router )
         vue.use( PrimeVue, {
             "license": this.app.config.primeVueLicense,
+            "theme": {
 
-            // "theme": {
-            //     "preset": Aura,
-            // },
+                // "preset": Aura,
+                "options": {
+                    "darkModeSelector": `.${ DARK_CLASS }`,
+                },
+            },
         } );
+
+        // XXX
+        // vue use( router )
 
         return vue;
     }
 
     // private
-    // XXX
     #applyTheme () {
-
-        // Ext.theme.Material.setColors( {
-        //     ...this.app.theme.theme,
-        //     "darkMode": this.app.theme.darkMode,
-        // } );
+        document.documentElement.classList.toggle( DARK_CLASS, this.app.theme.darkMode );
     }
 }
