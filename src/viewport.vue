@@ -45,15 +45,15 @@ export default {
         this._mountId = 0;
     },
 
-    async mounted () {
-        this.$app.mask();
-
-        await this.$app.initSession();
-
-        this.route();
-    },
-
     "methods": {
+        async _ready () {
+            this.$app.mask();
+
+            await this.$app.initSession();
+
+            this.route();
+        },
+
         mask () {
             this.masked = true;
         },
