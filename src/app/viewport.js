@@ -2,6 +2,7 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import VueViewport from "@corejslib/vue/app/viewport";
 import { updatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset } from "@primeuix/themes";
 import PrimeVue from "primevue/config";
+import { createRouter, createWebHistory } from "vue-router";
 
 const DARK_CLASS = "app-dark",
     PRESETS = {
@@ -9,6 +10,9 @@ const DARK_CLASS = "app-dark",
         "lara": () => import( "@primeuix/themes/lara" ),
         "material": () => import( "@primeuix/themes/material" ),
         "nora": () => import( "@primeuix/themes/nora" ),
+    },
+    EMPTY_COMPONENT = {
+        "render": () => null,
     };
 
 export default class PrimeVueViewport extends VueViewport {
@@ -22,7 +26,15 @@ export default class PrimeVueViewport extends VueViewport {
 
     // protected
     _createRouter () {
-        return super._createRouter();
+        return createRouter( {
+            "history": createWebHistory(),
+            "routes": [
+                {
+                    "path": "/:pathMatch(.*)*",
+                    "component": EMPTY_COMPONENT,
+                },
+            ],
+        } );
     }
 
     _createVauApp () {
