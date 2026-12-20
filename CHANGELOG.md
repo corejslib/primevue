@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.1.0-alpha.3 (2026-12-20)
+
+**New features**:
+
+- \[MINOR] feat: migrating to primevue (● [99b8616](https://github.com/corejslib/primevue/commit/99b8616), [ef3cb29](https://github.com/corejslib/primevue/commit/ef3cb29), [b846e1e](https://github.com/corejslib/primevue/commit/b846e1e), [090c285](https://github.com/corejslib/primevue/commit/090c285), [3767c69](https://github.com/corejslib/primevue/commit/3767c69), and more...; 👬 zdm)
+
+Compare with the previous release: [v0.1.0-alpha.2...v0.1.0-alpha.3](https://github.com/corejslib/primevue/compare/v0.1.0-alpha.2...v0.1.0-alpha.3)
+
 ### v0.1.0-alpha.2 (2026-12-19)
 
 **New features**:
