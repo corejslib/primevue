@@ -1,6 +1,6 @@
 <template>
     <div class="viewport">
-        <component :is="view" v-if="view" :key="currentView"/>
+        <router-view v-if="ready"/>
 
         <component :is="dialog.component" v-if="dialog" v-bind="dialog.props" :visible="true" @hide="_closeDialog"/>
 
@@ -33,28 +33,41 @@ export default {
     data () {
         return {
             "masked": false,
-            "view": null,
-            "currentView": null,
+            "ready": false,
             "dialog": null,
         };
     },
 
     created () {
 
-        // incremented on every mount request, used to drop outdated async mounts
-        this._mountId = 0;
+        // resolved after the session is initialized, navigation guards wait for it
+        this._sessionReady = new Promise( resolve => {
+            this._resolveSessionReady = resolve;
+        } );
+
+        this._setupRouter();
     },
 
     "methods": {
         async _ready () {
             this.$app.mask();
 
-            await this.$app.initSession();
+            try {
+                await this.$app.initSession();
 
-            // wait for the initial vue-router navigation
-            await this.$router.isReady();
+                this._resolveSessionReady();
 
-            this.route();
+                // wait for the initial navigation
+                try {
+                    await this.$router.isReady();
+                }
+                catch {}
+
+                this.ready = true;
+            }
+            finally {
+                this.$app.unmask();
+            }
         },
 
         mask () {
@@ -66,68 +79,70 @@ export default {
         },
 
         // router
-        async route () {
-            this.$app.mask();
+        _setupRouter () {
+            const router = this.$router;
 
-            try {
-                const path = this.$route.path;
+            router.beforeEach( async to => {
+                await this._sessionReady;
 
-                if ( path === "/telegram-webapp" ) {
-                    await this.routeTelegramWebApp();
-                }
-                else if ( path === "/reset-password" ) {
-                    await this.routeResetPasword();
-                }
-                else if ( path === "/confirm-email" ) {
-                    await this.routeConfirmEmail();
-                }
-                else if ( path === "/change-email" ) {
-                    await this.routeChangeEmail();
-                }
-                else {
-                    await this._route();
-                }
-            }
-            finally {
-                this.$app.unmask();
-            }
+                // public route, or user is authorized
+                if ( to.meta.public || this.$app.user ) return true;
+
+                // private route without a session: wait for sign in, then continue navigation
+                return this._authorize();
+            } );
+
+            router.beforeResolve( async to => {
+                const action = to.meta.action;
+
+                if ( !action ) return true;
+
+                // handler returns true, false or a location to redirect
+                return this[ `_action_${ action }` ]( to );
+            } );
         },
 
-        async _route () {
-            if ( this.$app.user ) {
-                return this.routePrivate();
-            }
-            else {
-                return this.routePublic();
-            }
-        },
+        // shows authorization dialog until the user is signed in
+        async _authorize () {
+            if ( !AuthorizationDialog ) return false;
 
-        // replaces current location with "/" and routes again
-        async _goHome () {
-            await this.$router.replace( "/" );
+            this.$app.unmask();
 
-            await this.route();
+            while ( !this.$app.user ) {
+                await this._showDialog( AuthorizationDialog, {
+                    "authorize": async options => {
+                        const res = await this.$app.signIn( options );
+
+                        if ( res.ok ) this._closeDialog();
+
+                        return res;
+                    },
+                } );
+            }
+
+            return true;
         },
 
         // returns first value of the query parameter
-        _getQueryParam ( name ) {
-            const value = this.$route.query[ name ];
+        _getQueryParam ( to, name ) {
+            const value = to.query[ name ];
 
             return Array.isArray( value )
                 ? value[ 0 ]
                 : value;
         },
 
-        async routeResetPasword () {
-            this.$app.unmask();
+        // special routes
+        async _action_resetPassword ( to ) {
+            this._showDialog( ResetPasswordDialog );
 
-            await this._showDialog( ResetPasswordDialog );
+            return true;
         },
 
-        async routeConfirmEmail () {
+        async _action_confirmEmail ( to ) {
 
             // parse token
-            const token = this._getQueryParam( "token" );
+            const token = this._getQueryParam( to, "token" );
 
             if ( !token ) {
                 this.$toast( l10n( "Email confirmation token is invalid" ) );
@@ -143,38 +158,47 @@ export default {
                 }
             }
 
-            await this._goHome();
+            return "/";
         },
 
-        async routeChangeEmail () {
+        async _action_changeEmail ( to ) {
 
             // parse token
-            const token = this._getQueryParam( "token" );
+            const token = this._getQueryParam( to, "token" );
 
-            if ( token ) {
-                this.$app.unmask();
+            if ( !token ) return "/";
 
-                await this._showDialog( AuthorizationDialog, {
-                    "emailHint": false,
-                    "authorize": async options => {
-                        const res = await this.$api.call( "account/set-email-by-token", token, options );
+            this.$app.unmask();
 
-                        if ( res.ok ) {
-                            this._goHome();
+            this._showDialog( AuthorizationDialog, {
+                "emailHint": false,
+                "authorize": async options => {
+                    const res = await this.$api.call( "account/set-email-by-token", token, options );
 
-                            this.$toast( l10n( "Email address changed" ) );
-                        }
+                    if ( res.ok ) {
+                        this._closeDialog();
 
-                        return res;
-                    },
-                } );
-            }
+                        this.$router.replace( "/" );
 
-            await this._goHome();
+                        this.$toast( l10n( "Email address changed" ) );
+                    }
+
+                    return res;
+                },
+            } );
+
+            return true;
+        },
+
+        // XXX
+        async _action_telegramWebApp ( to ) {
+            return true;
         },
 
         // dialogs
         _showDialog ( component, props = {} ) {
+            if ( !component ) return Promise.resolve();
+
             return new Promise( resolve => {
 
                 // close previously opened dialog
@@ -196,68 +220,6 @@ export default {
             this.dialog = null;
 
             dialog.resolve();
-        },
-
-        // sections
-        // this.publicView / this.privateView are loaders, defined by the descendant: () => import( "..." )
-        async routePublic () {
-            if ( !this.publicView ) return;
-
-            return this._mountView( "public", this.publicView );
-        },
-
-        async routePrivate () {
-            if ( !this.privateView ) return;
-
-            return this._mountView( "private", this.privateView );
-        },
-
-        async _mountView ( type, load ) {
-            if ( this.currentView === type ) return;
-
-            const id = ++this._mountId;
-
-            try {
-
-                // load only the section that is needed for the current session state
-                const loaded = await load(),
-                    component = loaded?.default ?? loaded;
-
-                // newer route request was started while the chunk was loading
-                if ( id !== this._mountId ) return;
-
-                this.view = markRaw( component );
-                this.currentView = type;
-            }
-            catch ( e ) {
-                if ( id === this._mountId ) {
-                    this.view = null;
-                    this.currentView = null;
-                }
-
-                throw e;
-            }
-        },
-
-        // XXX
-        async routeTelegramWebApp () {
-
-            // if ( !this.$app.telegram ) {
-            //     this.$utils.alert( l10n( "Telegram web application initialized incorrectly" ) );
-
-            //     return;
-            // }
-
-            // // load telegram components
-            // await import( "@/telegram-components" );
-
-            // const components = ( await import( "#src/components/telegram/components" ) ).default;
-
-            // const botComponent = components.get( this.$app.telegram.bot.type );
-
-            // if ( !botComponent ) return this.$app.telegram.close();
-
-            // await botComponent.runWebApp( this );
         },
     },
 };

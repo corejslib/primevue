@@ -3,6 +3,7 @@ import VueViewport from "@corejslib/vue/app/viewport";
 import { updatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset } from "@primeuix/themes";
 import PrimeVue from "primevue/config";
 import { createRouter, createWebHistory } from "vue-router";
+import routes from "@/routes";
 
 const DARK_CLASS = "app-dark",
     PRESETS = {
@@ -10,33 +11,29 @@ const DARK_CLASS = "app-dark",
         "lara": () => import( "@primeuix/themes/lara" ),
         "material": () => import( "@primeuix/themes/material" ),
         "nora": () => import( "@primeuix/themes/nora" ),
-    },
-    EMPTY_COMPONENT = {
-        "render": () => null,
     };
 
 export default class PrimeVueViewport extends VueViewport {
+    #router;
+
+    // properties
+    get router () {
+        return this.#router;
+    }
 
     // public
     async init () {
+        this.#router = createRouter( {
+            "history": createWebHistory(),
+            routes,
+        } );
+
         await super.init();
 
         window[ Symbol.for( "app" ) ] = this.app;
     }
 
     // protected
-    _createRouter () {
-        return createRouter( {
-            "history": createWebHistory(),
-            "routes": [
-                {
-                    "path": "/:pathMatch(.*)*",
-                    "component": EMPTY_COMPONENT,
-                },
-            ],
-        } );
-    }
-
     _createVauApp () {
         const vue = super._createVauApp();
 
@@ -48,6 +45,9 @@ export default class PrimeVueViewport extends VueViewport {
                 },
             },
         } );
+
+        // router
+        vue.use( this.#router );
 
         // apply theme
         this.#applyTheme();
