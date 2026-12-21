@@ -1,6 +1,6 @@
 import ToastEventBus from "primevue/toasteventbus";
 import { reactive } from "vue";
-import AlertDialog from "#src/alert-dialog.vue";
+import AlertDialog from "#src/components/alert-dialog";
 
 export * from "@corejslib/vue/utils";
 

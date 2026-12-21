@@ -8,7 +8,7 @@ export default [
             "public": true,
             "action": "telegramWebApp",
         },
-        "component": () => import( "./empty.vue" ),
+        "component": () => import( "#src/components/empty" ),
     },
     {
         "path": "/reset-password",
@@ -17,7 +17,7 @@ export default [
             "public": true,
             "action": "resetPassword",
         },
-        "component": () => import( "./empty.vue" ),
+        "component": () => import( "#src/components/empty" ),
     },
     {
         "path": "/confirm-email",
@@ -26,7 +26,7 @@ export default [
             "public": true,
             "action": "confirmEmail",
         },
-        "component": () => import( "./empty.vue" ),
+        "component": () => import( "#src/components/empty" ),
     },
     {
         "path": "/change-email",
@@ -35,6 +35,6 @@ export default [
             "public": true,
             "action": "changeEmail",
         },
-        "component": () => import( "./empty.vue" ),
+        "component": () => import( "#src/components/empty" ),
     },
 ];

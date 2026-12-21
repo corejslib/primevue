@@ -16,10 +16,7 @@ export default class PrimeVueApp extends VueApp {
     async init () {
         this.#router = createRouter( {
             "history": createWebHistory(),
-            "routes": {
-                ...defaultRoutes,
-                ...routes,
-            },
+            "routes": [ ...defaultRoutes, ...routes ],
         } );
 
         return super.init();
