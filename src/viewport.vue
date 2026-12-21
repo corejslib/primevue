@@ -49,20 +49,18 @@ export default {
         };
     },
 
-    created () {
-        setDialogService( useDialog() );
-
-        // resolved after the session is initialized, navigation guards wait for it
-        this._sessionReady = new Promise( resolve => {
-            this._resolveSessionReady = resolve;
-        } );
-
-        this._setupRouter();
-    },
-
     "methods": {
         async _ready () {
-            this.$app.mask();
+            setDialogService( useDialog() );
+
+            // resolved after the session is initialized, navigation guards wait for it
+            this._sessionReady = new Promise( resolve => {
+                this._resolveSessionReady = resolve;
+            } );
+
+            this._setupRouter();
+
+            this.mask();
 
             try {
                 await this.$app.initSession();
@@ -78,7 +76,7 @@ export default {
                 this.ready = true;
             }
             finally {
-                this.$app.unmask();
+                this.unmask();
             }
         },
 
