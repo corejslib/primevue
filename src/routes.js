@@ -1,40 +1,28 @@
 export default [
 
-    // public routes with special handlers, see viewport.vue
+    // public routes
     {
         "path": "/telegram-webapp",
         "name": "telegram-webapp",
-        "meta": {
-            "public": true,
-            "action": "telegramWebApp",
-        },
+        "meta": { "public": true },
         "component": () => import( "#src/components/empty" ),
     },
     {
         "path": "/reset-password",
         "name": "reset-password",
-        "meta": {
-            "public": true,
-            "action": "resetPassword",
-        },
-        "component": () => import( "#src/components/empty" ),
+        "meta": { "public": true },
+        "component": () => import( "#src/components/reset-password" ),
     },
     {
         "path": "/confirm-email",
         "name": "confirm-email",
-        "meta": {
-            "public": true,
-            "action": "confirmEmail",
-        },
-        "component": () => import( "#src/components/empty" ),
+        "meta": { "public": true },
+        "component": () => import( "#src/components/confirm-email" ),
     },
     {
         "path": "/change-email",
         "name": "change-email",
-        "meta": {
-            "public": true,
-            "action": "changeEmail",
-        },
-        "component": () => import( "#src/components/empty" ),
+        "meta": { "public": true },
+        "component": () => import( "#src/components/change-email" ),
     },
 ];

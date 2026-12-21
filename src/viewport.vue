@@ -30,11 +30,9 @@ import { markRaw } from "vue";
 import { setDialogService } from "#src/utils";
 
 // import AuthorizationDialog from "#src/components/authorization.dialog";
-// import ResetPasswordDialog from "#src/components/reset-password.dialog";
 
 // XXX
-var AuthorizationDialog = null,
-    ResetPasswordDialog = null;
+var AuthorizationDialog = null;
 
 export default {
     "components": { DynamicDialog, ProgressSpinner, ToastComponent },
@@ -95,15 +93,6 @@ export default {
                 // private route without a session: wait for sign in, then continue navigation
                 return this._authorize();
             } );
-
-            router.beforeResolve( async to => {
-                const action = to.meta.action;
-
-                if ( !action ) return true;
-
-                // handler returns true, false or a location to redirect
-                return this[ `_action_${ action }` ]( to );
-            } );
         },
 
         // shows authorization dialog until the user is signed in
@@ -124,78 +113,6 @@ export default {
                 } );
             }
 
-            return true;
-        },
-
-        // returns first value of the query parameter
-        _getQueryParam ( to, name ) {
-            const value = to.query[ name ];
-
-            return Array.isArray( value )
-                ? value[ 0 ]
-                : value;
-        },
-
-        // special routes
-        async _action_resetPassword ( to ) {
-            this._showDialog( ResetPasswordDialog );
-
-            return true;
-        },
-
-        async _action_confirmEmail ( to ) {
-
-            // parse token
-            const token = this._getQueryParam( to, "token" );
-
-            if ( !token ) {
-                this.$toast( l10n( "Email confirmation token is invalid" ) );
-            }
-            else {
-                const res = await this.$api.call( "session/confirm-email-by-token", token );
-
-                if ( res.ok ) {
-                    this.$toast( l10n( "Email confirmed successfully" ) );
-                }
-                else {
-                    this.$toast( res );
-                }
-            }
-
-            return "/";
-        },
-
-        async _action_changeEmail ( to ) {
-
-            // parse token
-            const token = this._getQueryParam( to, "token" );
-
-            if ( !token ) return "/";
-
-            this.$app.unmask();
-
-            this._showDialog( AuthorizationDialog, {
-                "emailHint": false,
-                "authorize": async options => {
-                    const res = await this.$api.call( "account/set-email-by-token", token, options );
-
-                    if ( res.ok ) {
-                        this._closeDialog();
-
-                        this.$router.replace( "/" );
-
-                        this.$toast( l10n( "Email address changed" ) );
-                    }
-
-                    return res;
-                },
-            } );
-
-            return true;
-        },
-
-        // XXX
-        async _action_telegramWebApp ( to ) {
             return true;
         },
 
