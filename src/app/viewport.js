@@ -44,6 +44,7 @@ export default class PrimeVueViewport extends VueViewport {
 
         // dialogs
         vue.use( DialogService );
+        vue.config.globalProperties.$openDialog = this.app.utils.openDialog;
 
         // apply theme
         this.#applyTheme();

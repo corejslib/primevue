@@ -26,7 +26,7 @@ import DynamicDialog from "primevue/dynamicdialog";
 import ProgressSpinner from "primevue/progressspinner";
 import ToastComponent from "primevue/toast";
 import { useDialog } from "primevue/usedialog";
-import { openDialog, setDialogService } from "#src/utils";
+import { setDialogService } from "#src/utils";
 
 // import AuthorizationDialog from "#src/components/authorization.dialog";
 
@@ -99,7 +99,7 @@ export default {
 
             this.$app.unmask();
 
-            await openDialog( AuthorizationDialog, {
+            await this.$openDialog( AuthorizationDialog, {
                 "header": l10n( "Sign in" ),
                 "data": { "authorize": options => this.$app.signIn( options ) },
                 "props": {
