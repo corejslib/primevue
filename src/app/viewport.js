@@ -2,6 +2,7 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import VueViewport from "@corejslib/vue/app/viewport";
 import { updatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset } from "@primeuix/themes";
 import PrimeVue from "primevue/config";
+import DialogService from "primevue/dialogservice";
 import { createRouter, createWebHistory } from "vue-router";
 import routes from "@/routes";
 
@@ -46,6 +47,9 @@ export default class PrimeVueViewport extends VueViewport {
 
         // router
         vue.use( this.#router );
+
+        // dialogs
+        vue.use( DialogService );
 
         // apply theme
         this.#applyTheme();

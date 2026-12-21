@@ -1,12 +1,17 @@
 import ToastEventBus from "primevue/toasteventbus";
 import { reactive } from "vue";
+import AlertDialog from "#src/alert-dialog.vue";
 
 export * from "@corejslib/vue/utils";
 
-// dialogs queue, rendered by <UtilsHost/>
 export const dialogs = reactive( [] );
 
-let dialogId = 0;
+let dialogId = 0,
+    dialogService;
+
+export function setDialogService ( service ) {
+    dialogService = service;
+}
 
 function showDialog ( dialog ) {
     return new Promise( resolve => {
@@ -18,17 +23,22 @@ function showDialog ( dialog ) {
     } );
 }
 
-export async function alert ( message, { title, width = 350, iconCls } = {} ) {
-    title ??= l10n( "Warning" );
-    iconCls ??= "fa-solid fa-triangle-exclamation";
-
-    return showDialog( {
-        "type": "alert",
-        title,
-        message,
-        width,
-        iconCls,
-        "okText": "Ok",
+export function alert ( message, { title, width = 350, iconCls } = {} ) {
+    return new Promise( resolve => {
+        dialogService.open( AlertDialog, {
+            "props": {
+                "header": title ?? l10n( "Warning" ),
+                "modal": true,
+                "draggable": false,
+                "style": { "width": `${ width }px` },
+            },
+            "data": {
+                message,
+                "iconCls": iconCls ?? "fa-solid fa-triangle-exclamation",
+                "okText": "Ok",
+            },
+            "onClose": () => resolve(),
+        } );
     } );
 }
 

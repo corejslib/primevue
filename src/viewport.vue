@@ -1,5 +1,7 @@
 <template>
     <div class="viewport">
+        <DynamicDialog/>
+
         <router-view v-if="ready"/>
 
         <component :is="dialog.component" v-if="dialog" v-bind="dialog.props" :visible="true" @hide="_closeDialog"/>
@@ -23,8 +25,11 @@
 <script>
 import "./assets/scrollbars.css";
 import VueViewport from "@corejslib/vue/viewport";
+import DynamicDialog from "primevue/dynamicdialog";
 import ProgressSpinner from "primevue/progressspinner";
+import { useDialog } from "primevue/usedialog";
 import { markRaw } from "vue";
+import { setDialogService } from "#lib/utils";
 import UtilsHost from "#src/utils-host";
 
 // import AuthorizationDialog from "#src/components/authorization.dialog";
@@ -34,8 +39,10 @@ import UtilsHost from "#src/utils-host";
 var AuthorizationDialog = null,
     ResetPasswordDialog = null;
 
+setDialogService( useDialog() );
+
 export default {
-    "components": { ProgressSpinner, UtilsHost },
+    "components": { DynamicDialog, ProgressSpinner, UtilsHost },
 
     "extends": VueViewport,
 
