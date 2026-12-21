@@ -3,8 +3,6 @@ import VueViewport from "@corejslib/vue/app/viewport";
 import { updatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset } from "@primeuix/themes";
 import PrimeVue from "primevue/config";
 import DialogService from "primevue/dialogservice";
-import { createRouter, createWebHistory } from "vue-router";
-import routes from "@/routes";
 
 const DARK_CLASS = "app-dark",
     PRESETS = {
@@ -15,21 +13,10 @@ const DARK_CLASS = "app-dark",
     };
 
 export default class PrimeVueViewport extends VueViewport {
-    #router;
-
-    // properties
-    get router () {
-        return this.#router;
-    }
 
     // public
     async init () {
-        this.#router = createRouter( {
-            "history": createWebHistory(),
-            routes,
-        } );
-
-        await super.init();
+        return super.init();
     }
 
     // protected
@@ -46,7 +33,7 @@ export default class PrimeVueViewport extends VueViewport {
         } );
 
         // router
-        vue.use( this.#router );
+        vue.use( this.app.router );
 
         // dialogs
         vue.use( DialogService );

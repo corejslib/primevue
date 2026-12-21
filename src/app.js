@@ -1,9 +1,30 @@
 import VueApp from "@corejslib/vue/app";
+import { createRouter, createWebHistory } from "vue-router";
+import routes from "@/routes";
 import AuthorizationDialog from "#src/components/authorization.dialog";
+import defaultRoutes from "#src/routes";
 
 export default class PrimeVueApp extends VueApp {
+    #router;
+
+    // properties
+    get router () {
+        return this.#router;
+    }
 
     // public
+    async init () {
+        this.#router = createRouter( {
+            "history": createWebHistory(),
+            "routes": {
+                ...defaultRoutes,
+                ...routes,
+            },
+        } );
+
+        return super.init();
+    }
+
     async reload () {
         this.mask();
 
