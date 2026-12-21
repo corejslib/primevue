@@ -21,14 +21,13 @@
 </template>
 
 <script>
-import "./assets/scrollbars.css";
 import VueViewport from "@corejslib/vue/viewport";
 import DynamicDialog from "primevue/dynamicdialog";
 import ProgressSpinner from "primevue/progressspinner";
 import ToastComponent from "primevue/toast";
 import { useDialog } from "primevue/usedialog";
 import { markRaw } from "vue";
-import { setDialogService } from "#lib/utils";
+import { setDialogService } from "#src/utils";
 
 // import AuthorizationDialog from "#src/components/authorization.dialog";
 // import ResetPasswordDialog from "#src/components/reset-password.dialog";
