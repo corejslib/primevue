@@ -36,6 +36,7 @@ var AuthorizationDialog = null,
 
 export default {
     "components": { ProgressSpinner, UtilsHost },
+
     "extends": VueViewport,
 
     data () {
