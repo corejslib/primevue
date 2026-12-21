@@ -1,5 +1,71 @@
 # Changelog
 
+### v0.1.0 (2026-12-21)
+
+**New features**:
+
+- \[MINOR] feat: enable history API fallback (● [650ee1f](https://github.com/corejslib/primevue/commit/650ee1f); 👬 zdm)
+
+- \[MINOR] feat: improve viewport loading overlay with teleported styling (● [9f7090f](https://github.com/corejslib/primevue/commit/9f7090f); 👬 zdm)
+
+- \[MINOR] feat: migrating to primevue (● [99b8616](https://github.com/corejslib/primevue/commit/99b8616), [ef3cb29](https://github.com/corejslib/primevue/commit/ef3cb29), [b846e1e](https://github.com/corejslib/primevue/commit/b846e1e), [090c285](https://github.com/corejslib/primevue/commit/090c285), [3767c69](https://github.com/corejslib/primevue/commit/3767c69), and more...; 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: correct app constants import paths (● [b2e9922](https://github.com/corejslib/primevue/commit/b2e9922); 👬 zdm)
+
+- \[PATCH] fix: correct Russian and Ukrainian locale translations (● [b2d3f79](https://github.com/corejslib/primevue/commit/b2d3f79); 👬 zdm)
+
+- \[PATCH] fix: fix translations (● [996115f](https://github.com/corejslib/primevue/commit/996115f); 👬 zdm)
+
+- \[PATCH] fix: improve Ukrainian session termination translation (● [74cb0fc](https://github.com/corejslib/primevue/commit/74cb0fc); 👬 zdm)
+
+- \[PATCH] fix: update locales po (● [42c9c94](https://github.com/corejslib/primevue/commit/42c9c94); 👬 zdm)
+
+- \[PATCH] fix: use module worker URL in PDF viewer (● [41e9b5d](https://github.com/corejslib/primevue/commit/41e9b5d); 👬 zdm)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: remove global app symbol assignment (● [fe53dc3](https://github.com/corejslib/primevue/commit/fe53dc3); 👬 zdm)
+
+**Other changes**:
+
+- build(deps): remove vue-router dependency and enable releases (● [0e00606](https://github.com/corejslib/primevue/commit/0e00606); 👬 zdm)
+
+- chore: init (● [c7ae980](https://github.com/corejslib/primevue/commit/c7ae980), [c15c34c](https://github.com/corejslib/primevue/commit/c15c34c), [29f5030](https://github.com/corejslib/primevue/commit/29f5030), [20197af](https://github.com/corejslib/primevue/commit/20197af); 👬 zdm)
+
+- chore: lint (● [76e8ddd](https://github.com/corejslib/primevue/commit/76e8ddd), [8c32058](https://github.com/corejslib/primevue/commit/8c32058), [c03137c](https://github.com/corejslib/primevue/commit/c03137c); 👬 zdm)
+
+- chore: update .pot template (● [7dde0f7](https://github.com/corejslib/primevue/commit/7dde0f7); 👬 zdm)
+
+- chore: update translations (● [aaaffe3](https://github.com/corejslib/primevue/commit/aaaffe3), [26584f0](https://github.com/corejslib/primevue/commit/26584f0), [793a683](https://github.com/corejslib/primevue/commit/793a683); 👬 zdm)
+
+- chore: update webpack config (● [732a7db](https://github.com/corejslib/primevue/commit/732a7db); 👬 zdm)
+
+- chore(metadata): update package metadata (● [7bdd95f](https://github.com/corejslib/primevue/commit/7bdd95f); 👬 zdm)
+
+- docs: update (● [355a187](https://github.com/corejslib/primevue/commit/355a187), [5dad790](https://github.com/corejslib/primevue/commit/5dad790); 👬 zdm)
+
+- docs: update docs (● [df54078](https://github.com/corejslib/primevue/commit/df54078); 👬 zdm)
+
+- style: update Russian and Ukrainian translations (● [e1dbead](https://github.com/corejslib/primevue/commit/e1dbead); 👬 zdm)
+
+**Included pre-releases**:
+
+- build(release): release v0.0.1-alpha.0 (● [0d7c9ae](https://github.com/corejslib/primevue/commit/0d7c9ae); 👬 zdm)
+
+- build(release): release v0.0.1-alpha.1 (● [40b963a](https://github.com/corejslib/primevue/commit/40b963a); 👬 zdm)
+
+- build(release): release v0.1.0-alpha.0 (● [c04c399](https://github.com/corejslib/primevue/commit/c04c399); 👬 zdm)
+
+- build(release): release v0.1.0-alpha.1 (● [221494c](https://github.com/corejslib/primevue/commit/221494c); 👬 zdm)
+
+- build(release): release v0.1.0-alpha.2 (● [c5ada5c](https://github.com/corejslib/primevue/commit/c5ada5c); 👬 zdm)
+
+- build(release): release v0.1.0-alpha.3 (● [bb37e7d](https://github.com/corejslib/primevue/commit/bb37e7d); 👬 zdm)
+
+Compare with the previous release: [v0.1.0-alpha.3...v0.1.0](https://github.com/corejslib/primevue/compare/v0.1.0-alpha.3...v0.1.0)
+
 ### v0.1.0-alpha.3 (2026-12-20)
 
 **New features**:
