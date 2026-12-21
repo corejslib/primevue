@@ -29,8 +29,6 @@ export default class PrimeVueViewport extends VueViewport {
         } );
 
         await super.init();
-
-        window[ Symbol.for( "app" ) ] = this.app;
     }
 
     // protected
