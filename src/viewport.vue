@@ -36,8 +36,6 @@ import { setDialogService } from "#src/utils";
 var AuthorizationDialog = null,
     ResetPasswordDialog = null;
 
-setDialogService( useDialog() );
-
 export default {
     "components": { DynamicDialog, ProgressSpinner, ToastComponent },
 
@@ -52,6 +50,7 @@ export default {
     },
 
     created () {
+        setDialogService( useDialog() );
 
         // resolved after the session is initialized, navigation guards wait for it
         this._sessionReady = new Promise( resolve => {
