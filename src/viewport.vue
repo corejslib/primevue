@@ -4,7 +4,7 @@
 
         <router-view v-if="ready"/>
 
-        <component :is="dialog.component" v-if="dialog" v-bind="dialog.props" :visible="true" @hide="_closeDialog"/>
+        <ToastComponent position="bottom-center"/>
 
         <Teleport to="body">
             <div v-if="masked" class="viewport-mask" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 10000; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.15); background: color-mix(in srgb, var(--p-surface-0, #fff) 15%, transparent)">
@@ -17,8 +17,6 @@
                 </div>
             </div>
         </Teleport>
-
-        <UtilsHost/>
     </div>
 </template>
 
@@ -27,10 +25,10 @@ import "./assets/scrollbars.css";
 import VueViewport from "@corejslib/vue/viewport";
 import DynamicDialog from "primevue/dynamicdialog";
 import ProgressSpinner from "primevue/progressspinner";
+import ToastComponent from "primevue/toast";
 import { useDialog } from "primevue/usedialog";
 import { markRaw } from "vue";
 import { setDialogService } from "#lib/utils";
-import UtilsHost from "#src/utils-host";
 
 // import AuthorizationDialog from "#src/components/authorization.dialog";
 // import ResetPasswordDialog from "#src/components/reset-password.dialog";
@@ -42,7 +40,7 @@ var AuthorizationDialog = null,
 setDialogService( useDialog() );
 
 export default {
-    "components": { DynamicDialog, ProgressSpinner, UtilsHost },
+    "components": { DynamicDialog, ProgressSpinner, ToastComponent },
 
     "extends": VueViewport,
 

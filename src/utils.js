@@ -74,7 +74,7 @@ export async function prompt ( message, { title, width = 450 } = {} ) {
 }
 
 export function toast ( msg, timeout ) {
-    var severity = "info";
+    let severity = "info";
 
     if ( msg !== null && typeof msg === "object" ) {
         if ( msg.ok === false ) severity = "error";
