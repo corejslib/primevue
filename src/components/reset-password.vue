@@ -1,9 +1,9 @@
 <template>
-    <component :is="dialog.component" v-if="dialog" v-bind="dialog.props"/>
+    <div/>
 </template>
 
 <script>
-import { markRaw } from "vue";
+import { openDialog } from "#src/utils";
 
 // import ResetPasswordDialog from "#src/components/reset-password.dialog";
 
@@ -11,19 +11,12 @@ import { markRaw } from "vue";
 var ResetPasswordDialog = null;
 
 export default {
-    data () {
-        return {
-            "dialog": null,
-        };
-    },
+    async mounted () {
+        if ( ResetPasswordDialog ) {
+            await openDialog( ResetPasswordDialog, { "header": l10n( "Reset password" ) } );
+        }
 
-    mounted () {
-        if ( !ResetPasswordDialog ) return;
-
-        this.dialog = {
-            "component": markRaw( ResetPasswordDialog ),
-            "props": {},
-        };
+        this.$router.replace( "/" );
     },
 };
 </script>

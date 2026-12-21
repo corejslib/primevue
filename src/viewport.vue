@@ -26,8 +26,7 @@ import DynamicDialog from "primevue/dynamicdialog";
 import ProgressSpinner from "primevue/progressspinner";
 import ToastComponent from "primevue/toast";
 import { useDialog } from "primevue/usedialog";
-import { markRaw } from "vue";
-import { setDialogService } from "#src/utils";
+import { openDialog, setDialogService } from "#src/utils";
 
 // import AuthorizationDialog from "#src/components/authorization.dialog";
 
@@ -43,7 +42,6 @@ export default {
         return {
             "masked": false,
             "ready": false,
-            "dialog": null,
         };
     },
 
@@ -95,52 +93,22 @@ export default {
             } );
         },
 
-        // shows authorization dialog until the user is signed in
+        // shows authorization dialog, the dialog closes itself when authorize() returns ok
         async _authorize () {
             if ( !AuthorizationDialog ) return false;
 
             this.$app.unmask();
 
-            while ( !this.$app.user ) {
-                await this._showDialog( AuthorizationDialog, {
-                    "authorize": async options => {
-                        const res = await this.$app.signIn( options );
-
-                        if ( res.ok ) this._closeDialog();
-
-                        return res;
-                    },
-                } );
-            }
-
-            return true;
-        },
-
-        // dialogs
-        _showDialog ( component, props = {} ) {
-            if ( !component ) return Promise.resolve();
-
-            return new Promise( resolve => {
-
-                // close previously opened dialog
-                this._closeDialog();
-
-                this.dialog = {
-                    "component": markRaw( component ),
-                    props,
-                    resolve,
-                };
+            await openDialog( AuthorizationDialog, {
+                "header": l10n( "Sign in" ),
+                "data": { "authorize": options => this.$app.signIn( options ) },
+                "props": {
+                    "closable": false,
+                    "closeOnEscape": false,
+                },
             } );
-        },
 
-        _closeDialog () {
-            const dialog = this.dialog;
-
-            if ( !dialog ) return;
-
-            this.dialog = null;
-
-            dialog.resolve();
+            return !!this.$app.user;
         },
     },
 };

@@ -1,76 +1,72 @@
 import ToastEventBus from "primevue/toasteventbus";
-import { reactive } from "vue";
-import AlertDialog from "#src/components/alert-dialog";
+import AlertDialog from "#src/components/alert.dialog";
+import ConfirmDialog from "#src/components/confirm.dialog";
+import PromptDialog from "#src/components/prompt.dialog";
 
 export * from "@corejslib/vue/utils";
 
-export const dialogs = reactive( [] );
-
-let dialogId = 0,
-    dialogService;
+let dialogService;
 
 export function setDialogService ( service ) {
     dialogService = service;
 }
 
-function showDialog ( dialog ) {
+// resolves with the value passed to dialogRef.close( value )
+export function openDialog ( component, { header, width = 350, data, props } = {} ) {
     return new Promise( resolve => {
-        dialogs.push( {
-            "id": ++dialogId,
-            ...dialog,
-            resolve,
-        } );
-    } );
-}
-
-export function alert ( message, { title, width = 350, iconCls } = {} ) {
-    return new Promise( resolve => {
-        dialogService.open( AlertDialog, {
+        dialogService.open( component, {
             "props": {
-                "header": title ?? l10n( "Warning" ),
+                header,
                 "modal": true,
                 "draggable": false,
                 "style": { "width": `${ width }px` },
+                ...props,
             },
-            "data": {
-                message,
-                "iconCls": iconCls ?? "fa-solid fa-triangle-exclamation",
-                "okText": "Ok",
-            },
-            "onClose": () => resolve(),
+            data,
+            "onClose": options => resolve( options?.data ),
         } );
     } );
 }
 
-export async function confirm ( message, { title, width = 350, iconCls, okText } = {} ) {
-    title ??= l10n( "Confirmation" );
-
-    iconCls ??= "fa-solid fa-circle-question";
-
-    okText ||= "Ok";
-
-    return showDialog( {
-        "type": "confirm",
-        title,
-        message,
+export function alert ( message, { title, width, iconCls } = {} ) {
+    return openDialog( AlertDialog, {
+        "header": title ?? l10n( "Warning" ),
         width,
-        iconCls,
-        okText,
-        "cancelText": l10n( "Cancel" ),
+        "data": {
+            message,
+            "iconCls": iconCls ?? "fa-solid fa-triangle-exclamation",
+            "okText": "Ok",
+        },
     } );
 }
 
-export async function prompt ( message, { title, width = 450 } = {} ) {
-    return showDialog( {
-        "type": "prompt",
-        title,
-        message,
+export async function confirm ( message, { title, width, iconCls, okText } = {} ) {
+    const res = await openDialog( ConfirmDialog, {
+        "header": title ?? l10n( "Confirmation" ),
         width,
-        "iconCls": null,
-        "okText": "Ok",
-        "cancelText": l10n( "Cancel" ),
-        "value": "",
+        "data": {
+            message,
+            "iconCls": iconCls ?? "fa-solid fa-circle-question",
+            "okText": okText || "Ok",
+            "cancelText": l10n( "Cancel" ),
+        },
     } );
+
+    return !!res;
+}
+
+export async function prompt ( message, { title, width = 450 } = {} ) {
+    const res = await openDialog( PromptDialog, {
+        "header": title,
+        width,
+        "data": {
+            message,
+            "okText": "Ok",
+            "cancelText": l10n( "Cancel" ),
+        },
+    } );
+
+    return res ?? null;
 }
 
 export function toast ( msg, timeout ) {

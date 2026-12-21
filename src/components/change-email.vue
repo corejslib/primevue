@@ -1,9 +1,9 @@
 <template>
-    <component :is="dialog.component" v-if="dialog" v-bind="dialog.props"/>
+    <div/>
 </template>
 
 <script>
-import { markRaw } from "vue";
+import { openDialog } from "#src/utils";
 
 // import AuthorizationDialog from "#src/components/authorization.dialog";
 
@@ -11,38 +11,26 @@ import { markRaw } from "vue";
 var AuthorizationDialog = null;
 
 export default {
-    data () {
-        return {
-            "dialog": null,
-        };
-    },
-
-    mounted () {
+    async mounted () {
         const token = [ this.$route.query.token ].flat()[ 0 ];
 
-        if ( !token ) return this.$router.replace( "/" );
+        if ( token && AuthorizationDialog ) {
+            await openDialog( AuthorizationDialog, {
+                "header": l10n( "Change email" ),
+                "data": {
+                    "emailHint": false,
+                    "authorize": async options => {
+                        const res = await this.$api.call( "account/set-email-by-token", token, options );
 
-        if ( !AuthorizationDialog ) return;
+                        if ( res.ok ) this.$toast( l10n( "Email address changed" ) );
 
-        this.dialog = {
-            "component": markRaw( AuthorizationDialog ),
-            "props": {
-                "emailHint": false,
-                "authorize": async options => {
-                    const res = await this.$api.call( "account/set-email-by-token", token, options );
-
-                    if ( res.ok ) {
-                        this.dialog = null;
-
-                        this.$router.replace( "/" );
-
-                        this.$toast( l10n( "Email address changed" ) );
-                    }
-
-                    return res;
+                        return res;
+                    },
                 },
-            },
-        };
+            } );
+        }
+
+        this.$router.replace( "/" );
     },
 };
 </script>
