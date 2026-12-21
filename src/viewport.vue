@@ -49,26 +49,7 @@ export default {
         async _ready () {
             setDialogService( useDialog() );
 
-            this._setupRouter();
-
-            this.mask();
-
-            try {
-                await this.$app.initSession();
-
-                // the router starts the initial navigation on install
-                this.$.appContext.app.use( this.$app.router );
-
-                try {
-                    await this.$router.isReady();
-                }
-                catch {}
-
-                this.ready = true;
-            }
-            finally {
-                this.unmask();
-            }
+            return Viewport.methods._ready.call( this );
         },
 
         mask () {
