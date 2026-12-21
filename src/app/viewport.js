@@ -13,10 +13,19 @@ const DARK_CLASS = "app-dark",
     };
 
 export default class PrimeVueViewport extends VueViewport {
+    #preset;
 
     // public
     async init () {
-        return super.init();
+        await super.init();
+
+        document.documentElement.classList.toggle( DARK_CLASS, this.app.theme.darkMode );
+
+        const theme = this.app.theme.theme;
+
+        if ( theme.preset ) {
+            ( { "default": this.#preset } = await PRESETS[ theme.preset ]() );
+        }
     }
 
     // protected
@@ -26,6 +35,7 @@ export default class PrimeVueViewport extends VueViewport {
         vue.use( PrimeVue, {
             "license": this.app.config.primeVueLicense,
             "theme": {
+                "preset": this.#preset,
                 "options": {
                     "darkModeSelector": `.${ DARK_CLASS }`,
                 },
