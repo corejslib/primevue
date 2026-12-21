@@ -53,11 +53,6 @@ export default {
         async _ready () {
             setDialogService( useDialog() );
 
-            // resolved after the session is initialized, navigation guards wait for it
-            this._sessionReady = new Promise( resolve => {
-                this._resolveSessionReady = resolve;
-            } );
-
             this._setupRouter();
 
             this.mask();
@@ -65,9 +60,9 @@ export default {
             try {
                 await this.$app.initSession();
 
-                this._resolveSessionReady();
+                // the router starts the initial navigation on install
+                this.$.appContext.app.use( this.$app.router );
 
-                // wait for the initial navigation
                 try {
                     await this.$router.isReady();
                 }
@@ -90,10 +85,9 @@ export default {
 
         // router
         _setupRouter () {
-            const router = this.$router;
+            const router = this.$app.router;
 
             router.beforeEach( async to => {
-                await this._sessionReady;
 
                 // public route, or user is authorized
                 if ( to.meta.public || this.$app.user ) return true;

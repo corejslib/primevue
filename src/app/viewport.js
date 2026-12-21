@@ -42,9 +42,6 @@ export default class PrimeVueViewport extends VueViewport {
             },
         } );
 
-        // router
-        vue.use( this.app.router );
-
         // dialogs
         vue.use( DialogService );
 
