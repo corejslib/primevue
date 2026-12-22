@@ -41,7 +41,6 @@ export default {
     data () {
         return {
             "masked": false,
-            "ready": false,
         };
     },
 
@@ -61,19 +60,6 @@ export default {
         },
 
         // router
-        _setupRouter () {
-            const router = this.$app.router;
-
-            router.beforeEach( async to => {
-
-                // public route, or user is authorized
-                if ( to.meta.public || this.$app.user ) return true;
-
-                // private route without a session: wait for sign in, then continue navigation
-                return this._authorize();
-            } );
-        },
-
         // shows authorization dialog, the dialog closes itself when authorize() returns ok
         async _authorize () {
             if ( !AuthorizationDialog ) return false;

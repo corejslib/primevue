@@ -1,27 +1,10 @@
 import VueApp from "@corejslib/vue/app";
-import { createRouter, createWebHistory } from "vue-router";
-import routes from "@/routes";
 import AuthorizationDialog from "#src/components/authorization.dialog";
-import defaultRoutes from "#src/routes";
+import routes from "#src/routes";
 
 export default class PrimeVueApp extends VueApp {
-    #router;
-
-    // properties
-    get router () {
-        return this.#router;
-    }
 
     // public
-    async init () {
-        this.#router = createRouter( {
-            "history": createWebHistory(),
-            "routes": [ ...defaultRoutes, ...routes ],
-        } );
-
-        return super.init();
-    }
-
     async reload () {
         this.mask();
 
@@ -37,6 +20,23 @@ export default class PrimeVueApp extends VueApp {
     }
 
     // protected
+    _createRouter () {
+        const router = super._createRouter();
+
+        router.addRoute( routes );
+
+        router.beforeEach( async to => {
+
+            // public route, or user is authorized
+            if ( to.meta.public || this.user ) return true;
+
+            // private route without a session: wait for sign in, then continue navigation
+            return this._authorize();
+        } );
+
+        return router;
+    }
+
     async _onConnectionError ( res ) {
         if ( res ) this.utils.toast( res );
 
