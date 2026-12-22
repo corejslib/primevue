@@ -1,5 +1,23 @@
 # Changelog
 
+### v0.1.1 (2026-12-22)
+
+**New features**:
+
+- \[MINOR] feat: migrate to vue router (● [ae8cd80](https://github.com/corejslib/primevue/commit/ae8cd80), [b19781f](https://github.com/corejslib/primevue/commit/b19781f), [d403e21](https://github.com/corejslib/primevue/commit/d403e21); 👬 zdm)
+
+- \[MINOR] feat: migrating to primevue (● [7b82ee9](https://github.com/corejslib/primevue/commit/7b82ee9), [6e2a6a2](https://github.com/corejslib/primevue/commit/6e2a6a2), [105ea9e](https://github.com/corejslib/primevue/commit/105ea9e), [4ebd7b0](https://github.com/corejslib/primevue/commit/4ebd7b0), [f816a6c](https://github.com/corejslib/primevue/commit/f816a6c), and more...; 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: move scrollbars style to vue (● [f67ac31](https://github.com/corejslib/primevue/commit/f67ac31); 👬 zdm)
+
+**Other changes**:
+
+- build(deps): add primelocale dependency (● [d5811ce](https://github.com/corejslib/primevue/commit/d5811ce); 👬 zdm)
+
+Compare with the previous release: [v0.1.0...v0.1.1](https://github.com/corejslib/primevue/compare/v0.1.0...v0.1.1)
+
 ### v0.1.0 (2026-12-21)
 
 **New features**:
