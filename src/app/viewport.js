@@ -14,6 +14,8 @@ const DARK_CLASS = "app-dark",
 
 export default class PrimeVueViewport extends VueViewport {
     #preset;
+    #locale;
+    #primevue;
 
     // public
     async init () {
@@ -26,14 +28,29 @@ export default class PrimeVueViewport extends VueViewport {
         if ( theme.preset ) {
             ( { "default": this.#preset } = await PRESETS[ theme.preset ]() );
         }
+
+        try {
+            ( { [ this.app.locale.language ]: this.#locale } = await import( `primelocale/js/${ this.app.locale.language }` ) );
+        }
+        catch {}
+    }
+
+    async setLocale ( language ) {
+        try {
+            ( { [ language ]: this.#locale } = await import( `primelocale/js/${ language }` ) );
+
+            this.#primevue.config.locale = this.#locale;
+        }
+        catch {}
     }
 
     // protected
     _createVauApp () {
         const vue = super._createVauApp();
 
-        vue.use( PrimeVue, {
+        this.#primevue = vue.use( PrimeVue, {
             "license": this.app.config.primeVueLicense,
+            "locale": this.#locale,
             "theme": {
                 "preset": this.#preset,
                 "options": {
