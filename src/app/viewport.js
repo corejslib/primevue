@@ -6,65 +6,47 @@ import DialogService from "primevue/dialogservice";
 
 const DARK_CLASS = "app-dark",
     PRESETS = {
-        "aura": () => import( "@primeuix/themes/aura" ),
-        "lara": () => import( "@primeuix/themes/lara" ),
-        "material": () => import( "@primeuix/themes/material" ),
-        "nora": () => import( "@primeuix/themes/nora" ),
+        "aura": () => import( /* webpackPreload: true */ "@primeuix/themes/aura" ),
+        "lara": () => import( /* webpackPreload: true */ "@primeuix/themes/lara" ),
+        "material": () => import( /* webpackPreload: true */ "@primeuix/themes/material" ),
+        "nora": () => import( /* webpackPreload: true */ "@primeuix/themes/nora" ),
     };
 
 export default class PrimeVueViewport extends VueViewport {
-    #preset;
-    #locale;
     #primevue;
 
     // public
-    async init () {
-        await super.init();
-
-        document.documentElement.classList.toggle( DARK_CLASS, this.app.theme.darkMode );
-
-        const theme = this.app.theme.theme;
-
-        if ( theme.preset ) {
-            ( { "default": this.#preset } = await PRESETS[ theme.preset ]() );
-        }
-
-        try {
-            ( { [ this.app.locale.language ]: this.#locale } = await import( `primelocale/js/${ this.app.locale.language }` ) );
-        }
-        catch {}
-    }
-
     async setLocale ( language ) {
-        try {
-            ( { [ language ]: this.#locale } = await import( `primelocale/js/${ language }` ) );
+        const locale = await this.#loadLocale( language );
 
-            this.#primevue.config.locale = this.#locale;
+        if ( locale ) {
+            this.#primevue.config.locale = locale;
         }
-        catch {}
     }
 
     // protected
-    _createVauApp () {
-        const vue = super._createVauApp();
+    async _createVauApp () {
+        const vue = await super._createVauApp();
 
         this.#primevue = vue.use( PrimeVue, {
             "license": this.app.config.primeVueLicense,
-            "locale": this.#locale,
             "theme": {
-                "preset": this.#preset,
                 "options": {
                     "darkModeSelector": `.${ DARK_CLASS }`,
                 },
             },
         } );
 
+        await Promise.all( [
+
+            //
+            this.#applyTheme(),
+            this.setLocale( this.app.locale.language ),
+        ] );
+
         // dialogs
         vue.use( DialogService );
         vue.config.globalProperties.$openDialog = this.app.utils.openDialog;
-
-        // apply theme
-        this.#applyTheme();
 
         // set theme listeners
         this.app.theme.on( "darkModeChange", this.#applyTheme.bind( this ) );
@@ -74,14 +56,30 @@ export default class PrimeVueViewport extends VueViewport {
     }
 
     // private
+    async #loadPreset ( preset ) {
+        if ( typeof PRESETS[ preset ] === "function" ) {
+            ( { "default": PRESETS[ preset ] } = await PRESETS[ preset ]() );
+        }
+
+        return PRESETS[ preset ];
+    }
+
+    async #loadLocale ( language ) {
+        try {
+            const locale = await import( `primelocale/js/${ language }` );
+
+            return locale[ language ];
+        }
+        catch {}
+    }
+
     async #applyTheme () {
+        const theme = this.app.theme.theme,
+            preset = await this.#loadPreset( theme.preset );
+
         document.documentElement.classList.toggle( DARK_CLASS, this.app.theme.darkMode );
 
-        const theme = this.app.theme.theme;
-
-        if ( theme.preset ) {
-            const { "default": preset } = await PRESETS[ theme.preset ]();
-
+        if ( preset ) {
             usePreset( preset );
         }
 
