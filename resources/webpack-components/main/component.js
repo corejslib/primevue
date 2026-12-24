@@ -1,4 +1,7 @@
+import { fileURLToPath } from "node:url";
 import WebpackComponent from "@corejslib/vue/webpack-components/main";
+
+const resolveDirectory = specifier => fileURLToPath( new URL( ".", import.meta.resolve( specifier ) ) );
 
 export default class extends WebpackComponent {
 
@@ -12,6 +15,8 @@ export default class extends WebpackComponent {
         return {
             ...super.webpackResolveAlias,
             "#vue": "@corejslib/primevue",
+            "#primeuix-themes": resolveDirectory( "@primeuix/themes" ),
+            "#primelocale": resolveDirectory( "primelocale/js/en.js" ),
         };
     }
 
