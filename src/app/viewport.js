@@ -5,12 +5,7 @@ import PrimeVue from "primevue/config";
 import DialogService from "primevue/dialogservice";
 
 const DARK_CLASS = "app-dark",
-    PRESETS = {
-        "aura": () => import( /* webpackChunkName: "primevue/theme-[request]", webpackPreload: true */ "@primeuix/themes/aura" ),
-        "lara": () => import( /* webpackChunkName: "primevue/theme-[request]", webpackPreload: true */ "@primeuix/themes/lara" ),
-        "material": () => import( /* webpackChunkName: "primevue/theme-[request]", webpackPreload: true */ "@primeuix/themes/material" ),
-        "nora": () => import( /* webpackChunkName: "primevue/theme-[request]", webpackPreload: true */ "@primeuix/themes/nora" ),
-    };
+    PRESETS = new Set( [ "aura", "lara", "material", "nora" ] );
 
 export default class PrimeVueViewport extends VueViewport {
     #primevue;
@@ -57,16 +52,16 @@ export default class PrimeVueViewport extends VueViewport {
 
     // private
     async #loadPreset ( preset ) {
-        if ( typeof PRESETS[ preset ] === "function" ) {
-            ( { "default": PRESETS[ preset ] } = await PRESETS[ preset ]() );
-        }
+        if ( PRESETS.has( preset ) ) {
+            preset = await import( /* webpackChunkName: "primevue/theme/[request]", webpackPreload: true */ `@primeuix/themes/${ preset }` );
 
-        return PRESETS[ preset ];
+            return preset.default;
+        }
     }
 
     async #loadLocale ( language ) {
         try {
-            const locale = await import( /* webpackChunkName: "primevue/locales/[request]" */ `primelocale/js/${ language }` );
+            const locale = await import( /* webpackChunkName: "primevue/locales/[request]" */ `primelocale/js/${ language }.js` );
 
             return locale[ language ];
         }
