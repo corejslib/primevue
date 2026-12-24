@@ -15,7 +15,6 @@ export default class extends WebpackComponent {
         return {
             ...super.webpackResolveAlias,
             "#vue": "@corejslib/vue-primevue",
-            "#primeuix-themes": resolveDirectory( "@primeuix/themes" ),
             "#primelocale": resolveDirectory( "primelocale/js/en.js" ),
         };
     }

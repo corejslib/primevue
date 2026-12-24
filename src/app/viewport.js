@@ -4,7 +4,13 @@ import { updatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset } f
 import PrimeVue from "primevue/config";
 import DialogService from "primevue/dialogservice";
 
-const DARK_CLASS = "app-dark";
+const DARK_CLASS = "app-dark",
+    PRSETS = {
+        "aura": () => import( /* webpackChunkName: "primevue/theme/aura", webpackPreload: true */ "primeuix/themes/aura" ),
+        "lara": () => import( /* webpackChunkName: "primevue/theme/lara", webpackPreload: true */ "primeuix/themes/lara" ),
+        "material": () => import( /* webpackChunkName: "primevue/theme/material", webpackPreload: true */ "primeuix/themes/material" ),
+        "nora": () => import( /* webpackChunkName: "primevue/theme/nora", webpackPreload: true */ "primeuix/themes/nora" ),
+    };
 
 export default class PrimeVueViewport extends VueViewport {
     #primevue;
@@ -51,12 +57,14 @@ export default class PrimeVueViewport extends VueViewport {
 
     // private
     async #loadPreset ( preset ) {
-        try {
-            const module = await import( /* webpackChunkName: "primevue/theme/[request]", webpackPreload: true, webpackExclude: /-compat/v */ `#primeuix-themes/${ preset }/index.mjs` );
+        if ( PRSETS[ preset ] ) {
+            try {
+                const module = await PRSETS[ preset ]();
 
-            return module.default;
+                return module.default;
+            }
+            catch {}
         }
-        catch {}
     }
 
     async #loadLocale ( language ) {
