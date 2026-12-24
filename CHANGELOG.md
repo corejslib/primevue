@@ -1,5 +1,29 @@
 # Changelog
 
+### v0.1.2 (2026-12-24)
+
+**New features**:
+
+- \[MINOR] feat: add PrimeVue locale support (● [7df0cda](https://github.com/corejslib/primevue/commit/7df0cda); 👬 zdm)
+
+- \[MINOR] feat: support dynamic PrimeVue theme and locale imports (● [db04553](https://github.com/corejslib/primevue/commit/db04553); 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: correct preset and locale loading (● [95fec01](https://github.com/corejslib/primevue/commit/95fec01); 👬 zdm)
+
+- \[PATCH] fix: enable historyApiFallback by default (● [1b8acd4](https://github.com/corejslib/primevue/commit/1b8acd4); 👬 zdm)
+
+- \[PATCH] fix: make viewport mount async (● [7c69b91](https://github.com/corejslib/primevue/commit/7c69b91), [4416c29](https://github.com/corejslib/primevue/commit/4416c29); 👬 zdm)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: move webpack component locations to import meta dirname (● [5dd2c2c](https://github.com/corejslib/primevue/commit/5dd2c2c); 👬 zdm)
+
+- \[PATCH] refactor: refactor locale (● [296469c](https://github.com/corejslib/primevue/commit/296469c); 👬 zdm)
+
+Compare with the previous release: [v0.1.1...v0.1.2](https://github.com/corejslib/primevue/compare/v0.1.1...v0.1.2)
+
 ### v0.1.1 (2026-12-22)
 
 **New features**:
