@@ -1,19 +1,19 @@
 {
-    "name": "@corejslib/primevue",
+    "name": "@corejslib/vue-primevue",
     "version": "0.1.2",
     "description": "Softisio Vue PrimeVue",
     "keywords": [
         "vue",
         "primevue"
     ],
-    "homepage": "https://corejslib.github.io/primevue/",
+    "homepage": "https://corejslib.github.io/vue-primevue/",
     "bugs": {
-        "url": "https://github.com/corejslib/primevue/issues",
+        "url": "https://github.com/corejslib/vue-primevue/issues",
         "email": "root <root@softvisio.net>"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/corejslib/primevue.git"
+        "url": "git+https://github.com/corejslib/vue-primevue.git"
     },
     "license": "ISC",
     "author": "root <root@softvisio.net>",
