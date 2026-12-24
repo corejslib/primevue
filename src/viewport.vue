@@ -28,11 +28,6 @@ import ToastComponent from "primevue/toast";
 import { useDialog } from "primevue/usedialog";
 import { setDialogService } from "#src/utils";
 
-// import AuthorizationDialog from "#src/components/authorization.dialog";
-
-// XXX
-var AuthorizationDialog = null;
-
 export default {
     "components": { DynamicDialog, ProgressSpinner, ToastComponent },
 
@@ -57,25 +52,6 @@ export default {
 
         unmask () {
             this.masked = false;
-        },
-
-        // router
-        // shows authorization dialog, the dialog closes itself when authorize() returns ok
-        async _authorize () {
-            if ( !AuthorizationDialog ) return false;
-
-            this.$app.unmask();
-
-            await this.$openDialog( AuthorizationDialog, {
-                "header": l10n( "Sign in" ),
-                "data": { "authorize": options => this.$app.signIn( options ) },
-                "props": {
-                    "closable": false,
-                    "closeOnEscape": false,
-                },
-            } );
-
-            return !!this.$app.user;
         },
     },
 };
