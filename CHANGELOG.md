@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.1.5 (2026-12-24)
+
+**Other changes**:
+
+- build(deps): update primeuix theme package imports (● [f4ece6f](https://github.com/corejslib/vue-primevue/commit/f4ece6f); 👬 zdm)
+
+Compare with the previous release: [v0.1.4...v0.1.5](https://github.com/corejslib/vue-primevue/compare/v0.1.4...v0.1.5)
+
 ### v0.1.4 (2026-12-24)
 
 **Code refactoring**:
