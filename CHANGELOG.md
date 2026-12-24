@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.1.4 (2026-12-24)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: load PrimeVue presets through explicit imports (● [d34d1bd](https://github.com/corejslib/vue-primevue/commit/d34d1bd); 👬 zdm)
+
+Compare with the previous release: [v0.1.3...v0.1.4](https://github.com/corejslib/vue-primevue/compare/v0.1.3...v0.1.4)
+
 ### v0.1.3 (2026-12-24)
 
 **Other changes**:
