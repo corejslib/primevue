@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.1.3 (2026-12-24)
+
+**Other changes**:
+
+- chore(metadata): rename package references and repository URLs (● [d1a9e06](https://github.com/corejslib/vue-primevue/commit/d1a9e06); 👬 zdm)
+
+Compare with the previous release: [v0.1.2...v0.1.3](https://github.com/corejslib/vue-primevue/compare/v0.1.2...v0.1.3)
+
 ### v0.1.2 (2026-12-24)
 
 **New features**:
