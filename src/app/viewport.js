@@ -6,10 +6,10 @@ import DialogService from "primevue/dialogservice";
 
 const DARK_CLASS = "app-dark",
     PRSETS = {
-        "aura": () => import( /* webpackChunkName: "primevue/theme/aura", webpackPreload: true */ "primeuix/themes/aura" ),
-        "lara": () => import( /* webpackChunkName: "primevue/theme/lara", webpackPreload: true */ "primeuix/themes/lara" ),
-        "material": () => import( /* webpackChunkName: "primevue/theme/material", webpackPreload: true */ "primeuix/themes/material" ),
-        "nora": () => import( /* webpackChunkName: "primevue/theme/nora", webpackPreload: true */ "primeuix/themes/nora" ),
+        "aura": () => import( /* webpackChunkName: "primevue/theme/aura", webpackPreload: true */ "@primeuix/themes/aura" ),
+        "lara": () => import( /* webpackChunkName: "primevue/theme/lara", webpackPreload: true */ "@primeuix/themes/lara" ),
+        "material": () => import( /* webpackChunkName: "primevue/theme/material", webpackPreload: true */ "@primeuix/themes/material" ),
+        "nora": () => import( /* webpackChunkName: "primevue/theme/nora", webpackPreload: true */ "@primeuix/themes/nora" ),
     };
 
 export default class PrimeVueViewport extends VueViewport {
