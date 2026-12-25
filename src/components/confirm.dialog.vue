@@ -1,27 +1,82 @@
 <template>
-    <div class="dialog-body">
-        <i v-if="iconCls" :class="iconCls"/>
+    <Dialog v-model:visible="visible" :draggable="false" :header="title" modal :style="style" @afterHide="onAfterHide">
+        <div class="dialog-body">
+            <i v-if="iconCls" :class="iconCls"/>
 
-        <div>{{ message }}</div>
-    </div>
+            <div>{{ message }}</div>
+        </div>
 
-    <div class="dialog-footer">
-        <ButtonComponent :label="cancelText" severity="secondary" @click="dialogRef.close(false)"/>
+        <template #footer>
+            <Button :label="cancelText" severity="secondary" @click="close(false)"/>
 
-        <ButtonComponent autofocus :label="okText" @click="dialogRef.close(true)"/>
-    </div>
+            <Button autofocus :label="okText" @click="close(true)"/>
+        </template>
+    </Dialog>
 </template>
 
 <script>
-import ButtonComponent from "primevue/button";
+import Button from "primevue/button";
+import Dialog from "primevue/dialog";
 
 export default {
-    "components": { ButtonComponent },
+    "components": { Button, Dialog },
 
-    "inject": [ "dialogRef" ],
+    "props": {
+        "title": {
+            "type": String,
+            "default": () => l10n( "Confirmation" ),
+        },
+        "width": {
+            "type": [ Number, String ],
+            "default": 450,
+        },
+        "message": {
+            "type": String,
+            "default": "",
+        },
+        "iconCls": {
+            "type": String,
+            "default": "fa-solid fa-circle-question",
+        },
+        "okText": {
+            "type": String,
+            "default": () => l10n( "Ok" ),
+        },
+        "cancelText": {
+            "type": String,
+            "default": () => l10n( "Cancel" ),
+        },
+    },
 
     data () {
-        return { ...this.dialogRef.data };
+        return {
+            "visible": true,
+            "result": false,
+        };
+    },
+
+    "computed": {
+        style () {
+            return {
+                "width": typeof this.width === "number"
+                    ? `${ this.width }px`
+                    : this.width,
+                "maxWidth": "90vw",
+            };
+        },
+    },
+
+    "methods": {
+        close ( result ) {
+            if ( !this.visible ) return;
+
+            this.result = result;
+            this.visible = false;
+        },
+
+        onAfterHide () {
+            this.$close( this.result );
+        },
     },
 };
 </script>
@@ -31,12 +86,5 @@ export default {
     display: flex;
     gap: 12px;
     align-items: center;
-}
-
-.dialog-footer {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 20px;
 }
 </style>

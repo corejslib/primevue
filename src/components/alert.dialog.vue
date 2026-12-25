@@ -1,21 +1,74 @@
 <template>
-    <div style="display: flex; align-items: flex-start; gap: 1rem">
-        <i v-if="iconCls" :class="iconCls" style="font-size: 1.75rem"/>
+    <Dialog v-model:visible="visible" :draggable="false" :header="title" modal :style="style" @afterHide="onAfterHide">
+        <div style="display: flex; align-items: flex-start; gap: 1rem">
+            <i v-if="iconCls" :class="iconCls" style="font-size: 1.75rem"/>
 
-        <div style="flex: 1; white-space: pre-line">
-            {{ message }}
+            <div style="flex: 1; white-space: pre-line">
+                {{ message }}
+            </div>
         </div>
-    </div>
 
-    <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem">
-        <Button autofocus :label="okText" @click="dialogRef.close()"/>
-    </div>
+        <template #footer>
+            <Button autofocus :label="okText" @click="close"/>
+        </template>
+    </Dialog>
 </template>
 
-<script setup>
+<script>
 import Button from "primevue/button";
-import { inject } from "vue";
+import Dialog from "primevue/dialog";
 
-const dialogRef = inject( "dialogRef" ),
-    { message, iconCls, okText } = dialogRef.value.data;
+export default {
+    "components": { Button, Dialog },
+
+    "props": {
+        "title": {
+            "type": String,
+            "default": () => l10n( "Warning" ),
+        },
+        "width": {
+            "type": [ Number, String ],
+            "default": 450,
+        },
+        "message": {
+            "type": String,
+            "default": "",
+        },
+        "iconCls": {
+            "type": String,
+            "default": "fa-solid fa-triangle-exclamation",
+        },
+        "okText": {
+            "type": String,
+            "default": () => l10n( "Ok" ),
+        },
+    },
+
+    data () {
+        return {
+            "visible": true,
+        };
+    },
+
+    "computed": {
+        style () {
+            return {
+                "width": typeof this.width === "number"
+                    ? `${ this.width }px`
+                    : this.width,
+                "maxWidth": "90vw",
+            };
+        },
+    },
+
+    "methods": {
+        close () {
+            this.visible = false;
+        },
+
+        onAfterHide () {
+            this.$close();
+        },
+    },
+};
 </script>

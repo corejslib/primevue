@@ -6,45 +6,43 @@ import PromptDialog from "#src/components/prompt.dialog";
 
 export * from "@corejslib/vue/utils";
 
-export function alert ( message, { title, width, iconCls } = {} ) {
-    return openDialog( AlertDialog, {
-        "header": title ?? l10n( "Warning" ),
-        width,
-        "data": {
+export async function alert ( message, { title, width, iconCls } = {} ) {
+    const cmp = await openDialog( AlertDialog, {
+        "props": {
             message,
-            "iconCls": iconCls ?? "fa-solid fa-triangle-exclamation",
-            "okText": "Ok",
+            title,
+            width,
+            iconCls,
         },
     } );
+
+    return cmp.$waitClose();
 }
 
 export async function confirm ( message, { title, width, iconCls, okText } = {} ) {
-    const res = await openDialog( ConfirmDialog, {
-        "header": title ?? l10n( "Confirmation" ),
-        width,
-        "data": {
+    const cmp = await openDialog( ConfirmDialog, {
+        "props": {
             message,
-            "iconCls": iconCls ?? "fa-solid fa-circle-question",
-            "okText": okText || "Ok",
-            "cancelText": l10n( "Cancel" ),
+            title,
+            width,
+            iconCls,
+            "okText": okText || undefined,
         },
     } );
 
-    return !!res;
+    return !!( await cmp.$waitClose() );
 }
 
-export async function prompt ( message, { title, width = 450 } = {} ) {
-    const res = await openDialog( PromptDialog, {
-        "header": title,
-        width,
-        "data": {
+export async function prompt ( message, { title, width } = {} ) {
+    const cmp = await openDialog( PromptDialog, {
+        "props": {
             message,
-            "okText": "Ok",
-            "cancelText": l10n( "Cancel" ),
+            title,
+            width,
         },
     } );
 
-    return res ?? null;
+    return ( await cmp.$waitClose() ) ?? null;
 }
 
 export function toast ( msg, timeout ) {

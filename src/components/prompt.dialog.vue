@@ -1,38 +1,78 @@
 <template>
-    <div>{{ message }}</div>
+    <Dialog v-model:visible="visible" :draggable="false" :header="title" modal :style="style" @afterHide="onAfterHide">
+        <div>{{ message }}</div>
 
-    <InputText v-model="value" autofocus fluid style="margin-top: 12px" @keydown.enter="dialogRef.close(value)"/>
+        <InputText v-model="value" autofocus fluid style="margin-top: 12px" @keydown.enter="close(value)"/>
 
-    <div class="dialog-footer">
-        <ButtonComponent :label="cancelText" severity="secondary" @click="dialogRef.close(null)"/>
+        <template #footer>
+            <Button :label="cancelText" severity="secondary" @click="close(null)"/>
 
-        <ButtonComponent :label="okText" @click="dialogRef.close(value)"/>
-    </div>
+            <Button :label="okText" @click="close(value)"/>
+        </template>
+    </Dialog>
 </template>
 
 <script>
-import ButtonComponent from "primevue/button";
+import Button from "primevue/button";
+import Dialog from "primevue/dialog";
 import InputText from "primevue/inputtext";
 
 export default {
-    "components": { ButtonComponent, InputText },
+    "components": { Button, Dialog, InputText },
 
-    "inject": [ "dialogRef" ],
+    "props": {
+        "title": {
+            "type": String,
+            "default": undefined,
+        },
+        "width": {
+            "type": [ Number, String ],
+            "default": 450,
+        },
+        "message": {
+            "type": String,
+            "default": "",
+        },
+        "okText": {
+            "type": String,
+            "default": () => l10n( "Ok" ),
+        },
+        "cancelText": {
+            "type": String,
+            "default": () => l10n( "Cancel" ),
+        },
+    },
 
     data () {
         return {
-            ...this.dialogRef.data,
+            "visible": true,
             "value": "",
+            "result": null,
         };
+    },
+
+    "computed": {
+        style () {
+            return {
+                "width": typeof this.width === "number"
+                    ? `${ this.width }px`
+                    : this.width,
+                "maxWidth": "90vw",
+            };
+        },
+    },
+
+    "methods": {
+        close ( result ) {
+            if ( !this.visible ) return;
+
+            this.result = result;
+            this.visible = false;
+        },
+
+        onAfterHide () {
+            this.$close( this.result );
+        },
     },
 };
 </script>
-
-<style scoped>
-.dialog-footer {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 20px;
-}
-</style>
