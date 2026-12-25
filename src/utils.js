@@ -1,32 +1,10 @@
+import { openDialog } from "@corejslib/vue/app/viewport/open-dialog";
 import ToastEventBus from "primevue/toasteventbus";
 import AlertDialog from "#src/components/alert.dialog";
 import ConfirmDialog from "#src/components/confirm.dialog";
 import PromptDialog from "#src/components/prompt.dialog";
 
 export * from "@corejslib/vue/utils";
-
-let dialogService;
-
-export function setDialogService ( service ) {
-    dialogService = service;
-}
-
-// resolves with the value passed to dialogRef.close( value )
-export function openDialog ( component, { header, width = 350, data, props } = {} ) {
-    return new Promise( resolve => {
-        dialogService.open( component, {
-            "props": {
-                header,
-                "modal": true,
-                "draggable": false,
-                "style": { "width": `${ width }px` },
-                ...props,
-            },
-            data,
-            "onClose": options => resolve( options?.data ),
-        } );
-    } );
-}
 
 export function alert ( message, { title, width, iconCls } = {} ) {
     return openDialog( AlertDialog, {
