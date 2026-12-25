@@ -1,5 +1,37 @@
 # Changelog
 
+### v0.1.6 (2026-12-25)
+
+**New features**:
+
+- \[MINOR] feat: add telegram web app component (● [6b5de74](https://github.com/corejslib/vue-primevue/commit/6b5de74); 👬 zdm)
+
+- \[MINOR] feat: add viewport loading skeleton (● [0ae09dc](https://github.com/corejslib/vue-primevue/commit/0ae09dc); 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: correct viewport component rendering and readiness method (● [6e002bb](https://github.com/corejslib/vue-primevue/commit/6e002bb); 👬 zdm)
+
+- \[PATCH] fix: remove viewport \_authorize (● [0410404](https://github.com/corejslib/vue-primevue/commit/0410404); 👬 zdm)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: migrate utility dialogs to component-based dialogs (● [537dbd9](https://github.com/corejslib/vue-primevue/commit/537dbd9); 👬 zdm)
+
+- \[PATCH] refactor: remove dialog service integration (● [73b1e75](https://github.com/corejslib/vue-primevue/commit/73b1e75); 👬 zdm)
+
+- \[PATCH] refactor: remove route authorization guard (● [ae98a6e](https://github.com/corejslib/vue-primevue/commit/ae98a6e); 👬 zdm)
+
+- \[PATCH] refactor: reuse the shared openDialog utility (● [70d58e9](https://github.com/corejslib/vue-primevue/commit/70d58e9); 👬 zdm)
+
+- \[PATCH] refactor: switch theme chunk loading from preload to prefetch (● [bf85b69](https://github.com/corejslib/vue-primevue/commit/bf85b69); 👬 zdm)
+
+**Other changes**:
+
+- chore: update code layout (● [f4351ad](https://github.com/corejslib/vue-primevue/commit/f4351ad); 👬 zdm)
+
+Compare with the previous release: [v0.1.5...v0.1.6](https://github.com/corejslib/vue-primevue/compare/v0.1.5...v0.1.6)
+
 ### v0.1.5 (2026-12-24)
 
 **Other changes**:
