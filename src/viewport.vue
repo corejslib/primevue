@@ -1,6 +1,6 @@
 <template>
     <div class="viewport">
-        <router-view v-if="ready"/>
+        <component :is="'router-view'" v-if="ready"/>
 
         <ToastComponent position="bottom-center"/>
 
@@ -36,7 +36,7 @@ export default {
 
     "methods": {
         async _ready () {
-            return Viewport.methods._ready.call( this );
+            return VueViewport.methods._ready.call( this );
         },
 
         mask () {
