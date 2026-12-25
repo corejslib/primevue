@@ -1,7 +1,5 @@
 <template>
     <div class="viewport">
-        <DynamicDialog/>
-
         <router-view v-if="ready"/>
 
         <ToastComponent position="bottom-center"/>
@@ -22,14 +20,11 @@
 
 <script>
 import VueViewport from "@corejslib/vue/viewport";
-import DynamicDialog from "primevue/dynamicdialog";
 import ProgressSpinner from "primevue/progressspinner";
 import ToastComponent from "primevue/toast";
-import { useDialog } from "primevue/usedialog";
-import { setDialogService } from "#src/utils";
 
 export default {
-    "components": { DynamicDialog, ProgressSpinner, ToastComponent },
+    "components": { ProgressSpinner, ToastComponent },
 
     "extends": VueViewport,
 
@@ -41,8 +36,6 @@ export default {
 
     "methods": {
         async _ready () {
-            setDialogService( useDialog() );
-
             return Viewport.methods._ready.call( this );
         },
 

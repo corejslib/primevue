@@ -2,7 +2,6 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import VueViewport from "@corejslib/vue/app/viewport";
 import { updatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset } from "@primeuix/themes";
 import PrimeVue from "primevue/config";
-import DialogService from "primevue/dialogservice";
 
 const DARK_CLASS = "app-dark",
     PRSETS = {
@@ -43,10 +42,6 @@ export default class PrimeVueViewport extends VueViewport {
             this.#applyTheme(),
             this.setLocale( this.app.locale.language ),
         ] );
-
-        // dialogs
-        vue.use( DialogService );
-        vue.config.globalProperties.$openDialog = this.app.utils.openDialog;
 
         // set theme listeners
         this.app.theme.on( "darkModeChange", this.#applyTheme.bind( this ) );
