@@ -35,10 +35,8 @@ export default {
     },
 
     "methods": {
-        async _ready () {
-            return VueViewport.methods._ready.call( this );
-        },
 
+        // public
         mask () {
             this.masked = true;
         },
