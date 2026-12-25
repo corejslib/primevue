@@ -1,5 +1,17 @@
 # Changelog
 
+### v0.1.7 (2026-12-25)
+
+**New features**:
+
+- \[MINOR] feat: update localization resources (● [308415c](https://github.com/corejslib/vue-primevue/commit/308415c); 👬 zdm)
+
+**Other changes**:
+
+- docs: update Russian translations (● [77b7367](https://github.com/corejslib/vue-primevue/commit/77b7367); 👬 zdm)
+
+Compare with the previous release: [v0.1.6...v0.1.7](https://github.com/corejslib/vue-primevue/compare/v0.1.6...v0.1.7)
+
 ### v0.1.6 (2026-12-25)
 
 **New features**:
