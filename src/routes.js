@@ -5,7 +5,7 @@ export default [
         "path": "/telegram-webapp",
         "name": "telegram-webapp",
         "meta": { "public": true },
-        "component": () => import( "#src/components/empty" ),
+        "component": () => import( "#src/components/telegram-webapp" ),
     },
     {
         "path": "/reset-password",
