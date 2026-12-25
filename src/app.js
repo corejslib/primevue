@@ -25,15 +25,6 @@ export default class PrimeVueApp extends VueApp {
 
         for ( const route of routes ) router.addRoute( route );
 
-        router.beforeEach( async to => {
-
-            // public route, or user is authorized
-            if ( to.meta.public || this.user ) return true;
-
-            // private route without a session: wait for sign in, then continue navigation
-            return this._authorize();
-        } );
-
         return router;
     }
 
