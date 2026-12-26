@@ -1,5 +1,29 @@
 # Changelog
 
+### v0.1.8 (2026-12-26)
+
+**New features**:
+
+- \[MINOR] feat: redesign the loading viewport skeleton (● [239f168](https://github.com/corejslib/vue-primevue/commit/239f168); 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: add primevue localization (● [210b26a](https://github.com/corejslib/vue-primevue/commit/210b26a); 👬 zdm)
+
+- \[PATCH] fix: fix routes (● [92f5a58](https://github.com/corejslib/vue-primevue/commit/92f5a58), [cb3133b](https://github.com/corejslib/vue-primevue/commit/cb3133b), [56509e4](https://github.com/corejslib/vue-primevue/commit/56509e4), [f483ac8](https://github.com/corejslib/vue-primevue/commit/f483ac8), [bf89201](https://github.com/corejslib/vue-primevue/commit/bf89201), and more...; 👬 zdm)
+
+- \[PATCH] fix: remove theme prefetch (● [fa3f1df](https://github.com/corejslib/vue-primevue/commit/fa3f1df); 👬 zdm)
+
+- \[PATCH] fix: update component names (● [b7ff911](https://github.com/corejslib/vue-primevue/commit/b7ff911); 👬 zdm)
+
+- \[PATCH] fix: use the mask background theme token for viewport loading overlays (● [b7dba4b](https://github.com/corejslib/vue-primevue/commit/b7dba4b); 👬 zdm)
+
+**Other changes**:
+
+- docs: update locale catalogs (● [f31aaa0](https://github.com/corejslib/vue-primevue/commit/f31aaa0); 👬 zdm)
+
+Compare with the previous release: [v0.1.7...v0.1.8](https://github.com/corejslib/vue-primevue/compare/v0.1.7...v0.1.8)
+
 ### v0.1.7 (2026-12-25)
 
 **New features**:
