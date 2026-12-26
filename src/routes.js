@@ -1,6 +1,10 @@
 export default {
     "public": [
         {
+            "path": "/:pathMatch(.*)*",
+            "component": () => import( "#src/components/404.view" ),
+        },
+        {
             "path": "/change-email",
             "component": () => import( "#src/components/change-email.view" ),
         },

@@ -31,19 +31,19 @@ export default class PrimeVueApp extends VueApp {
         const router = super._createRouter();
 
         router.beforeEach( async to => {
-            if ( this.isAuthenticated ) {
-                if ( to.meta.privateRedirect ) {
-                    return to.meta.privateRedirect;
-                }
-                else {
+
+            // private
+            if ( to.meta.private ) {
+
+                // authenticated
+                if ( this.isAuthenticated ) {
                     return true;
                 }
-            }
-            else {
-                if ( to.meta.publicRedirect ) {
-                    return to.meta.publicRedirect;
-                }
-                else if ( to.meta.private ) {
+
+                // not authenticated
+                else {
+
+                    // XXX
                     this.unmask();
                     const authenticated = await this.utils.confirm( "Authenticate?" );
 
@@ -54,9 +54,11 @@ export default class PrimeVueApp extends VueApp {
                         return "/";
                     }
                 }
-                else {
-                    return true;
-                }
+            }
+
+            // public
+            else {
+                return true;
             }
         } );
 
