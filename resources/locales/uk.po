@@ -1,11 +1,11 @@
 msgid ""
 msgstr ""
 "Language: uk\n"
-"PO-Revision-Date: 2026-12-25T17:27:19.509278076Z\n"
+"PO-Revision-Date: 2026-12-26T15:49:25.438529053Z\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Search-Path: /src/**\n"
 
-#: ../../src/app.js:63:21
+#: ../../src/app.js:68:21
 msgid "Access denied"
 msgstr "Доступ заборонено"
 
@@ -14,7 +14,7 @@ msgstr "Доступ заборонено"
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: ../../src/components/change-email.vue:19:26
+#: ../../src/components/change-email.view.vue:19:26
 msgid "Change email"
 msgstr "Змінити email"
 
@@ -22,19 +22,19 @@ msgstr "Змінити email"
 msgid "Confirmation"
 msgstr "Підтвердження"
 
-#: ../../src/app.js:37:21
+#: ../../src/app.js:35:21
 msgid "Connection error"
 msgstr "Помилка з'єднання"
 
-#: ../../src/components/change-email.vue:25:51
+#: ../../src/components/change-email.view.vue:25:51
 msgid "Email address changed"
 msgstr "Адреса електронної пошти змінена"
 
-#: ../../src/components/confirm-email.vue:11:25
+#: ../../src/components/confirm-email.view.vue:11:25
 msgid "Email confirmation token is invalid"
 msgstr "Токен підтвердження електронної пошти недійсний"
 
-#: ../../src/components/confirm-email.vue:21:18
+#: ../../src/components/confirm-email.view.vue:21:18
 msgid "Email confirmed successfully"
 msgstr "Електронна пошта успішно підтверджена"
 
@@ -48,19 +48,23 @@ msgstr "Завантаження"
 msgid "Ok"
 msgstr "Гаразд"
 
-#: ../../src/app.js:65:22
+#: ../../src/components/404.view.vue:3:19
+msgid "Page not found"
+msgstr ""
+
+#: ../../src/app.js:70:22
 msgid "Reload"
 msgstr "Перезавантажити"
 
-#: ../../src/components/reset-password.vue:16:63
+#: ../../src/components/reset-password.view.vue:16:63
 msgid "Reset password"
 msgstr "Скинути пароль"
 
-#: ../../src/app.js:49:21
+#: ../../src/app.js:47:21
 msgid "Session closed"
 msgstr "Сесію закрито"
 
-#: ../../src/app.js:36:32
+#: ../../src/app.js:34:32
 msgid "Unable to connect to the API server. Check that you have an internet connection."
 msgstr "Не вдається підключитися до сервера API. Перевірте, чи є у вас підключення до Інтернету."
 
@@ -68,10 +72,10 @@ msgstr "Не вдається підключитися до сервера API. 
 msgid "Warning"
 msgstr "Увага"
 
-#: ../../src/app.js:62:46
+#: ../../src/app.js:67:46
 msgid "Your access permissions were changed on API server. Please, reload application to apply updates."
 msgstr "Ваші права доступу змінено на сервері API. Будь ласка, перезавантажте додаток, щоб застосувати оновлення."
 
-#: ../../src/app.js:48:32
+#: ../../src/app.js:46:32
 msgid "Your session was terminated on the API server."
 msgstr "Вашу сесію було завершено на сервері API."

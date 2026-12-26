@@ -1,11 +1,11 @@
 msgid ""
 msgstr ""
 "Language: ru\n"
-"PO-Revision-Date: 2026-12-25T17:27:19.508625Z\n"
+"PO-Revision-Date: 2026-12-26T15:49:25.43737207Z\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Search-Path: /src/**\n"
 
-#: ../../src/app.js:63:21
+#: ../../src/app.js:68:21
 msgid "Access denied"
 msgstr "Доступ запрещен"
 
@@ -14,7 +14,7 @@ msgstr "Доступ запрещен"
 msgid "Cancel"
 msgstr "Отмена"
 
-#: ../../src/components/change-email.vue:19:26
+#: ../../src/components/change-email.view.vue:19:26
 msgid "Change email"
 msgstr "Изменить email"
 
@@ -22,19 +22,19 @@ msgstr "Изменить email"
 msgid "Confirmation"
 msgstr "Подтверждение"
 
-#: ../../src/app.js:37:21
+#: ../../src/app.js:35:21
 msgid "Connection error"
 msgstr "Ошибка подключения"
 
-#: ../../src/components/change-email.vue:25:51
+#: ../../src/components/change-email.view.vue:25:51
 msgid "Email address changed"
 msgstr "Адрес email изменен"
 
-#: ../../src/components/confirm-email.vue:11:25
+#: ../../src/components/confirm-email.view.vue:11:25
 msgid "Email confirmation token is invalid"
 msgstr "Токен подтверждения email неверен"
 
-#: ../../src/components/confirm-email.vue:21:18
+#: ../../src/components/confirm-email.view.vue:21:18
 msgid "Email confirmed successfully"
 msgstr "Email подтвержден успешно"
 
@@ -48,19 +48,23 @@ msgstr "Загрузка"
 msgid "Ok"
 msgstr "ОК"
 
-#: ../../src/app.js:65:22
+#: ../../src/components/404.view.vue:3:19
+msgid "Page not found"
+msgstr ""
+
+#: ../../src/app.js:70:22
 msgid "Reload"
 msgstr "Перезагрузить"
 
-#: ../../src/components/reset-password.vue:16:63
+#: ../../src/components/reset-password.view.vue:16:63
 msgid "Reset password"
 msgstr "Сбросить пароль"
 
-#: ../../src/app.js:49:21
+#: ../../src/app.js:47:21
 msgid "Session closed"
 msgstr "Сессия закрыта"
 
-#: ../../src/app.js:36:32
+#: ../../src/app.js:34:32
 msgid "Unable to connect to the API server. Check that you have an internet connection."
 msgstr "Не удалось подключиться к серверу API. Проверьте, что у вас есть подключение к интернету."
 
@@ -68,10 +72,10 @@ msgstr "Не удалось подключиться к серверу API. Пр
 msgid "Warning"
 msgstr "Внимание"
 
-#: ../../src/app.js:62:46
+#: ../../src/app.js:67:46
 msgid "Your access permissions were changed on API server. Please, reload application to apply updates."
 msgstr "Ваши права доступа были изменены на сервере API. Пожалуйста, перезагрузите приложение, чтобы применить обновления."
 
-#: ../../src/app.js:48:32
+#: ../../src/app.js:46:32
 msgid "Your session was terminated on the API server."
 msgstr "Ваша сессия была завершена на сервере API."
