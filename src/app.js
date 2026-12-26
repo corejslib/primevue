@@ -58,7 +58,12 @@ export default class PrimeVueApp extends VueApp {
 
             // public
             else {
-                return true;
+                if ( to.meta.redirectIfAuthenticated ) {
+                    return to.meta.redirectIfAuthenticated;
+                }
+                else {
+                    return true;
+                }
             }
         } );
 
@@ -69,13 +74,22 @@ export default class PrimeVueApp extends VueApp {
     _addRoutes ( routes ) {
         const router = this.router;
 
-        for ( const type of [ "public", "private" ] ) {
-            if ( !routes[ type ] ) continue;
-
-            for ( const route of routes[ type ] ) {
-                this.#prepareRoute( route, type === "private" );
+        if ( Array.isArray( routes ) ) {
+            for ( const route of routes ) {
+                this.#prepareRoute( route, false );
 
                 router.addRoute( route );
+            }
+        }
+        else {
+            for ( const type of [ "public", "private" ] ) {
+                if ( !routes[ type ] ) continue;
+
+                for ( const route of routes[ type ] ) {
+                    this.#prepareRoute( route, type === "private" );
+
+                    router.addRoute( route );
+                }
             }
         }
     }
