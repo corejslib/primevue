@@ -2,27 +2,27 @@ export default [
 
     // public routes
     {
-        "path": "/telegram-webapp",
-        "name": "telegram-webapp",
+        "path": "/change-email",
+        "name": "change-email",
         "meta": { "public": true },
-        "component": () => import( "#src/components/telegram-webapp" ),
-    },
-    {
-        "path": "/reset-password",
-        "name": "reset-password",
-        "meta": { "public": true },
-        "component": () => import( "#src/components/reset-password" ),
+        "component": () => import( "#src/components/change-email.view" ),
     },
     {
         "path": "/confirm-email",
         "name": "confirm-email",
         "meta": { "public": true },
-        "component": () => import( "#src/components/confirm-email" ),
+        "component": () => import( "#src/components/confirm-email.view" ),
     },
     {
-        "path": "/change-email",
-        "name": "change-email",
+        "path": "/reset-password",
+        "name": "reset-password",
         "meta": { "public": true },
-        "component": () => import( "#src/components/change-email" ),
+        "component": () => import( "#src/components/reset-password.view" ),
+    },
+    {
+        "path": "/telegram-webapp",
+        "name": "telegram-webapp",
+        "meta": { "public": true },
+        "component": () => import( "#src/components/telegram-webapp.view" ),
     },
 ];
