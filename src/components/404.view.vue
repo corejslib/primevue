@@ -13,7 +13,7 @@ export default {
 
     "methods": {
         gotoHomepage () {
-            this.$router.redirect( "/" );
+            this.$router.push( "/" );
         },
     },
 };
