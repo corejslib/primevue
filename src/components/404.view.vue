@@ -1,6 +1,6 @@
 <template>
     <div>
-        404 {{ l10n("Page not found") }}
+        <h1>404 {{ l10n("Page not found") }}</h1>
         <Button icon="fa-solid fa-file" label="Homepage" @click="gotoHomepage"/>
     </div>
 </template>
