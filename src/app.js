@@ -26,50 +26,6 @@ export default class PrimeVueApp extends VueApp {
     }
 
     // protected
-    // XXX
-    _createRouter () {
-        const router = super._createRouter();
-
-        router.beforeEach( async to => {
-
-            // private
-            if ( to.meta.private ) {
-
-                // authenticated
-                if ( this.isAuthenticated ) {
-                    return true;
-                }
-
-                // not authenticated
-                else {
-
-                    // XXX
-                    this.unmask();
-                    const authenticated = await this.utils.confirm( "Authenticate?" );
-
-                    if ( authenticated ) {
-                        return true;
-                    }
-                    else {
-                        return "/";
-                    }
-                }
-            }
-
-            // public
-            else {
-                if ( to.meta.redirectIfAuthenticated ) {
-                    return to.meta.redirectIfAuthenticated;
-                }
-                else {
-                    return true;
-                }
-            }
-        } );
-
-        return router;
-    }
-
     async _onConnectionError ( res ) {
         if ( res ) this.utils.toast( res );
 
