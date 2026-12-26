@@ -5,6 +5,12 @@ import routes from "#src/routes";
 export default class PrimeVueApp extends VueApp {
 
     // public
+    async init () {
+        await super.init();
+
+        this._addRoutes( routes );
+    }
+
     async reload () {
         this.mask();
 
@@ -20,12 +26,56 @@ export default class PrimeVueApp extends VueApp {
     }
 
     // protected
+    // XXX
     _createRouter () {
         const router = super._createRouter();
 
-        for ( const route of routes ) router.addRoute( route );
+        router.beforeEach( async to => {
+            if ( this.isAuthenticated ) {
+                if ( to.meta.privateRedirect ) {
+                    return to.meta.privateRedirect;
+                }
+                else {
+                    return true;
+                }
+            }
+            else {
+                if ( to.meta.publicRedirect ) {
+                    return to.meta.publicRedirect;
+                }
+                else if ( to.meta.private ) {
+                    this.unmask();
+                    const authenticated = await this.utils.confirm( "Authenticate?" );
+
+                    if ( authenticated ) {
+                        return true;
+                    }
+                    else {
+                        return "/";
+                    }
+                }
+                else {
+                    return true;
+                }
+            }
+        } );
 
         return router;
+    }
+
+    // XXX move to vue
+    _addRoutes ( routes ) {
+        const router = this.router;
+
+        for ( const type of [ "public", "private" ] ) {
+            if ( !routes[ type ] ) continue;
+
+            for ( const route of routes[ type ] ) {
+                this.#prepareRoute( route, type === "private" );
+
+                router.addRoute( route );
+            }
+        }
     }
 
     async _onConnectionError ( res ) {
@@ -69,6 +119,18 @@ export default class PrimeVueApp extends VueApp {
             this.mask();
 
             await this.reload();
+        }
+    }
+
+    // private
+    #prepareRoute ( route, isPrivate ) {
+        route.meta ||= {};
+        route.meta.private = isPrivate;
+
+        if ( route.children ) {
+            for ( const children of route.children ) {
+                this.#prepareRoute( children, isPrivate );
+            }
         }
     }
 }
