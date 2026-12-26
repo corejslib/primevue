@@ -50,6 +50,13 @@ export default class PrimeVueApp extends VueApp {
         this.mask();
     }
 
+    // XXX
+    async _onAuthentication () {
+        const res = await this.utils.confirm( "Authenticate?" );
+
+        return res;
+    }
+
     async _onAuthorization () {
         const cmp = await this.viewport.vue.$mount( AuthorizationDialog );
 
